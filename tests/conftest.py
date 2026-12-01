@@ -99,6 +99,8 @@ def app_ctx():
     from models import db
     from models.paper import Paper
     app.config["TESTING"] = True
+    app.config["WTF_CSRF_ENABLED"] = False
+    app.config["RATELIMIT_ENABLED"] = False
     with app.app_context():
         db.drop_all()
         db.create_all()

@@ -1,0 +1,147 @@
+{
+  "overall": {
+    "n": 100,
+    "semantic": {
+      "Recall@1": 0.66,
+      "Precision@1": 66.0,
+      "Recall@3": 0.79,
+      "Precision@3": 26.333,
+      "Recall@5": 0.82,
+      "Precision@5": 16.4,
+      "MRR@5": 0.729
+    },
+    "bm25_baseline": {
+      "Recall@1": 0.58,
+      "Precision@1": 58.0,
+      "Recall@3": 0.72,
+      "Precision@3": 24.0,
+      "Recall@5": 0.76,
+      "Precision@5": 15.2,
+      "MRR@5": 0.654
+    },
+    "hybrid_rrf": {
+      "Recall@1": 0.6,
+      "Precision@1": 60.0,
+      "Recall@3": 0.8,
+      "Precision@3": 26.667,
+      "Recall@5": 0.83,
+      "Precision@5": 16.6,
+      "MRR@5": 0.694
+    }
+  },
+  "by_query_style": {
+    "keyword": {
+      "n": 40,
+      "semantic": {
+        "Recall@1": 0.875,
+        "Precision@1": 35.0,
+        "Recall@3": 0.925,
+        "Precision@3": 12.333,
+        "Recall@5": 0.925,
+        "Precision@5": 7.4,
+        "MRR@5": 0.9
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.725,
+        "Precision@1": 29.0,
+        "Recall@3": 0.85,
+        "Precision@3": 11.333,
+        "Recall@5": 0.9,
+        "Precision@5": 7.2,
+        "MRR@5": 0.799
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.775,
+        "Precision@1": 31.0,
+        "Recall@3": 0.925,
+        "Precision@3": 12.333,
+        "Recall@5": 0.95,
+        "Precision@5": 7.6,
+        "MRR@5": 0.852
+      }
+    },
+    "legacy": {
+      "n": 21,
+      "semantic": {
+        "Recall@1": 0.857,
+        "Precision@1": 18.0,
+        "Recall@3": 0.905,
+        "Precision@3": 6.333,
+        "Recall@5": 0.952,
+        "Precision@5": 4.0,
+        "MRR@5": 0.893
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.81,
+        "Precision@1": 17.0,
+        "Recall@3": 0.952,
+        "Precision@3": 6.667,
+        "Recall@5": 1.0,
+        "Precision@5": 4.2,
+        "MRR@5": 0.885
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.905,
+        "Precision@1": 19.0,
+        "Recall@3": 0.952,
+        "Precision@3": 6.667,
+        "Recall@5": 1.0,
+        "Precision@5": 4.2,
+        "MRR@5": 0.933
+      }
+    },
+    "paraphrase": {
+      "n": 39,
+      "semantic": {
+        "Recall@1": 0.333,
+        "Precision@1": 13.0,
+        "Recall@3": 0.59,
+        "Precision@3": 7.667,
+        "Recall@5": 0.641,
+        "Precision@5": 5.0,
+        "MRR@5": 0.466
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.308,
+        "Precision@1": 12.0,
+        "Recall@3": 0.462,
+        "Precision@3": 6.0,
+        "Recall@5": 0.487,
+        "Precision@5": 3.8,
+        "MRR@5": 0.381
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.256,
+        "Precision@1": 10.0,
+        "Recall@3": 0.59,
+        "Precision@3": 7.667,
+        "Recall@5": 0.615,
+        "Precision@5": 4.8,
+        "MRR@5": 0.404
+      }
+    }
+  },
+  "end_to_end_latency_ms": {
+    "p50": 68.8,
+    "p95": 106.8
+  },
+  "latency_breakdown": {
+    "query_encode_ms": {
+      "p50": 28.15,
+      "p95": 54.93
+    },
+    "faiss_search_ms": {
+      "p50": 1.52,
+      "p95": 2.26
+    },
+    "db_fetch_ms": {
+      "p50": 3.71,
+      "p95": 5.62
+    }
+  },
+  "hybrid_weights": {
+    "semantic": 1.0,
+    "bm25": 1.0
+  },
+  "note": "100 synthetic queries; model BAAI/bge-small-en-v1.5; device cuda:0 (set CUDA_VISIBLE_DEVICES=-1 for CPU latency)"
+}

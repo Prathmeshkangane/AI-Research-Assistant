@@ -1,15 +1,21 @@
-from flask import Blueprint
-from flask import render_template
-from flask import session
-from flask import redirect
 
+from flask import (
+    Blueprint,
+    render_template,
+    session,
+    redirect,
+)
+
+from models import db
 from models.saved_paper import SavedPaper
 from models.paper import Paper
+
 
 saved_papers_bp = Blueprint(
     "saved_papers",
     __name__
 )
+
 
 @saved_papers_bp.route("/saved-papers")
 def saved_papers():
@@ -21,14 +27,28 @@ def saved_papers():
         user_id=session["user_id"]
     ).all()
 
+    paper_ids = [
+        item.paper_id
+        for item in saved
+    ]
+
     papers = []
 
-    for item in saved:
+    if paper_ids:
 
-        paper = Paper.query.get(item.paper_id)
+        paper_map = {
+            paper.id: paper
+            for paper in Paper.query.filter(
+                Paper.id.in_(paper_ids)
+            ).all()
+        }
 
-        if paper:
-            papers.append(paper)
+        # Preserve the original saved-paper ordering.
+        papers = [
+            paper_map[paper_id]
+            for paper_id in paper_ids
+            if paper_id in paper_map
+        ]
 
     return render_template(
         "saved_papers.html",

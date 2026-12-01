@@ -1,18 +1,74 @@
+
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+
 {% block title %}History — ResearchAI{% endblock %}
 {% block shell_class %}narrow{% endblock %}
+
 {% block content %}
-<div class="page-head rise"><div class="eyebrow">History</div><h1>Your <em>questions</em></h1></div>
-<div class="stack">
-{% for chat in chats %}
-  <details class="qa rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
-    <summary><span class="q">{{ chat.question }}</span><span class="when">{{ chat.created_at.strftime('%d %b %Y, %H:%M') if chat.created_at else '' }}</span></summary>
-    <div class="md" data-md>{{ chat.answer }}</div>
-  </details>
-{% else %}
-  <div class="empty">{{ icon("clock") }}<h3>No questions yet</h3><p>Questions you ask the assistant are saved here.</p>
-    <p style="margin-top:18px"><a class="btn btn-primary" href="/ask">Ask a question</a></p></div>
-{% endfor %}
+
+<div class="page-head rise">
+  <div class="eyebrow">History</div>
+  <h1>Your <em>questions</em></h1>
 </div>
+
+{% if chats %}
+<form action="/history/delete-all" method="POST"
+      onsubmit="return confirm('Delete all your chat history?')"
+      style="margin-bottom:20px;text-align:right;">
+
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <button type="submit" class="btn btn-danger btn-sm">
+    Delete all history
+  </button>
+</form>
+{% endif %}
+
+<div class="stack">
+  {% for chat in chats %}
+
+  <details class="qa rise"
+           style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+
+    <summary>
+      <span class="q">{{ chat.question }}</span>
+
+      <span class="when">
+        {{ chat.created_at.strftime('%d %b %Y, %H:%M') if chat.created_at else '' }}
+      </span>
+    </summary>
+
+    <div class="md" data-md>{{ chat.answer }}</div>
+
+    <form action="/history/delete/{{ chat.id }}" method="POST"
+          style="margin-top:12px;"
+          onsubmit="return confirm('Delete this conversation?')">
+
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <button type="submit" class="btn btn-danger btn-sm">
+        {{ icon("trash") }} Delete conversation
+      </button>
+    </form>
+
+  </details>
+
+  {% else %}
+
+  <div class="empty">
+    {{ icon("clock") }}
+
+    <h3>No questions yet</h3>
+
+    <p>Questions you ask the assistant are saved here.</p>
+
+    <p style="margin-top:18px">
+      <a class="btn btn-primary" href="/ask">Ask a question</a>
+    </p>
+  </div>
+
+  {% endfor %}
+</div>
+
 {% endblock %}

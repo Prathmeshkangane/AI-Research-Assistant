@@ -106,10 +106,46 @@ def pct(xs, p):
     xs = sorted(xs); return xs[min(len(xs) - 1, int(round(p / 100 * (len(xs) - 1))))]
 
 def score(rank_lists, gold, ks):
-    res = {f"Recall@{k}": round(sum(g in r[:k] for r, g in zip(rank_lists, gold)) / len(gold), 3) for k in ks}
-    rr = [1 / (r[:max(ks)].index(g) + 1) if g in r[:max(ks)] else 0 for r, g in zip(rank_lists, gold)]   # true MRR@10
-    res["MRR@%d" % max(ks)] = round(sum(rr) / len(rr), 3)
-    return res
+    """
+    Calculate Recall@K, Precision@K and MRR.
+
+    Each query currently has one expected relevant paper (gold paper_id).
+    """
+
+    results = {}
+
+    for k in ks:
+        hits = [
+            1 if expected_id in ranked[:k] else 0
+            for ranked, expected_id in zip(rank_lists, gold)
+        ]
+
+        recall = sum(hits) / len(gold)
+
+        precision = sum(
+            1 / k if hit else 0
+            for hit in hits
+        )
+
+        results[f"Recall@{k}"] = round(recall, 3)
+        results[f"Precision@{k}"] = round(precision, 3)
+
+    max_k = max(ks)
+
+    reciprocal_ranks = []
+
+    for ranked, expected_id in zip(rank_lists, gold):
+        if expected_id in ranked[:max_k]:
+            rank = ranked[:max_k].index(expected_id) + 1
+            reciprocal_ranks.append(1 / rank)
+        else:
+            reciprocal_ranks.append(0)
+
+    results[f"MRR@{max_k}"] = round(
+        sum(reciprocal_ranks) / len(reciprocal_ranks), 3
+    )
+
+    return results
 
 def rrf(*rank_lists, k=60, depth=50, weights=None):
     """Reciprocal Rank Fusion: merges several ranked lists of ids into one (optionally weighted)."""

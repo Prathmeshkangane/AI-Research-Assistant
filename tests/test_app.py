@@ -49,7 +49,12 @@ def test_rag_prompt_has_numbered_sources_and_returns_them(app_ctx):
     FakeIndex.next = ([0.2, 0.4], [0, 1])              # cosine 0.9 / 0.8: relevant
     answer, papers = answer_question("explain p0")
     assert answer == "Answer [1]." and [p.id for p in papers] == ["p0", "p1"]
-    assert "[1] Title: Title p0" in FakeGemini.prompts[0] and "[2] Title: Title p1" in FakeGemini.prompts[0]
+    prompt = FakeGemini.prompts[0]
+
+    assert '<UNTRUSTED_RESEARCH_PAPER number="1">' in prompt
+    assert '<UNTRUSTED_RESEARCH_PAPER number="2">' in prompt
+    assert "Title:\nTitle p0" in prompt
+    assert "Title:\nTitle p1" in prompt
 
 
 def test_rag_survives_llm_outage(app_ctx):
@@ -90,7 +95,9 @@ def test_register_login_logout_flow(client):
     assert r.status_code == 302 and r.headers["Location"].endswith("/dashboard")
     with client.session_transaction() as s:
         assert s["username"] == "bob"
-    client.get("/logout")
+    r = client.post("/logout")
+    assert r.status_code == 302
+    assert r.headers["Location"].endswith("/login")
     with client.session_transaction() as s:
         assert "user_id" not in s
 
@@ -145,24 +152,27 @@ def test_ask_does_not_save_failure_messages_in_history(logged_in):
 
 # ---------------- saved papers ----------------
 def test_save_and_unsave_paper(logged_in):
-    assert logged_in.get("/save/p1").status_code == 302
-    logged_in.get("/save/p1")                              # saving twice must not duplicate
+    assert logged_in.post("/save/p1").status_code == 302
+    logged_in.post("/save/p1")  # Saving twice must not duplicate
     assert SavedPaper.query.count() == 1
-    logged_in.get("/unsave/p1")
+
+    logged_in.post("/unsave/p1")
     assert SavedPaper.query.count() == 0
 
 
 def test_saving_unknown_paper_gives_404_not_500(logged_in):
-    assert logged_in.get("/save/does-not-exist").status_code == 404
+    assert logged_in.post("/save/does-not-exist").status_code == 404
 
 
 def test_save_requires_login(client):
-    r = client.get("/save/p1")
+    r = client.post("/save/p1")
     assert r.status_code == 302 and r.headers["Location"].endswith("/login")
 
 
 def test_healthz(client):
-    assert client.get("/healthz").data == b"ok"
+    response = client.get("/healthz")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
 
 
 # ---------------- embedding settings / ONNX backend ----------------
@@ -200,7 +210,8 @@ def test_all_pages_render(logged_in):
     FakeIndex.next = ([0.2, 0.4], [0, 1])
     db.session.add(ChatHistory(user_id=1, question="What is x?", answer="**Bold** answer [1]."))
     db.session.commit()
-    logged_in.get("/save/p0"); logged_in.get("/save/p1")
+    logged_in.post("/save/p0")
+    logged_in.post("/save/p1")
     pages = ["/dashboard", "/search", "/search?q=graph", "/paper/p0", "/saved-papers", "/ask",
              "/history", "/summarize/p0", "/compare?paper1=p0&paper2=p1"]
     for url in pages:
@@ -223,7 +234,7 @@ def test_unknown_page_shows_friendly_404(client):
 
 def test_paper_page_shows_saved_state(logged_in):
     assert b"Save to library" in logged_in.get("/paper/p0").data
-    logged_in.get("/save/p0")
+    logged_in.post("/save/p0")
     assert b"Saved" in logged_in.get("/paper/p0").data
 
 

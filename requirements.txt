@@ -1,9 +1,11 @@
+
 sentence-transformers
 Flask
 Flask-SQLAlchemy
 Flask-Login
 Flask-WTF
 WTForms
+Flask-Limiter
 PyMySQL
 python-dotenv
 Werkzeug

@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "questions": 141,
+    "papers": 10000,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "candidate_k": 30,
+    "retrieval_depth": 50,
+    "batch_size": 8
+  },
+  "overall": {
+    "semantic": {
+      "Recall@1": 0.603,
+      "Recall@3": 0.752,
+      "Recall@5": 0.794,
+      "Recall@10": 0.858,
+      "MRR@10": 0.691
+    },
+    "bm25": {
+      "Recall@1": 0.539,
+      "Recall@3": 0.674,
+      "Recall@5": 0.716,
+      "Recall@10": 0.759,
+      "MRR@10": 0.615
+    },
+    "hybrid_rrf": {
+      "Recall@1": 0.553,
+      "Recall@3": 0.752,
+      "Recall@5": 0.773,
+      "Recall@10": 0.879,
+      "MRR@10": 0.66
+    },
+    "hybrid_rrf_crossencoder": {
+      "Recall@1": 0.667,
+      "Recall@3": 0.78,
+      "Recall@5": 0.83,
+      "Recall@10": 0.865,
+      "MRR@10": 0.735
+    },
+    "hybrid_candidate_recall": 0.943
+  },
+  "by_query_style": {
+    "keyword": {
+      "semantic": {
+        "Recall@1": 0.867,
+        "Recall@3": 0.933,
+        "Recall@5": 0.933,
+        "Recall@10": 0.967,
+        "MRR@10": 0.901
+      },
+      "bm25": {
+        "Recall@1": 0.733,
+        "Recall@3": 0.867,
+        "Recall@5": 0.933,
+        "Recall@10": 0.95,
+        "MRR@10": 0.811
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.767,
+        "Recall@3": 0.933,
+        "Recall@5": 0.95,
+        "Recall@10": 0.983,
+        "MRR@10": 0.853
+      },
+      "hybrid_rrf_crossencoder": {
+        "Recall@1": 0.917,
+        "Recall@3": 0.95,
+        "Recall@5": 0.95,
+        "Recall@10": 0.95,
+        "MRR@10": 0.933
+      }
+    },
+    "legacy": {
+      "semantic": {
+        "Recall@1": 0.857,
+        "Recall@3": 0.905,
+        "Recall@5": 0.952,
+        "Recall@10": 0.952,
+        "MRR@10": 0.893
+      },
+      "bm25": {
+        "Recall@1": 0.81,
+        "Recall@3": 0.952,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR@10": 0.885
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.905,
+        "Recall@3": 0.952,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR@10": 0.933
+      },
+      "hybrid_rrf_crossencoder": {
+        "Recall@1": 0.905,
+        "Recall@3": 1.0,
+        "Recall@5": 1.0,
+        "Recall@10": 1.0,
+        "MRR@10": 0.944
+      }
+    },
+    "paraphrase": {
+      "semantic": {
+        "Recall@1": 0.25,
+        "Recall@3": 0.517,
+        "Recall@5": 0.6,
+        "Recall@10": 0.717,
+        "MRR@10": 0.409
+      },
+      "bm25": {
+        "Recall@1": 0.25,
+        "Recall@3": 0.383,
+        "Recall@5": 0.4,
+        "Recall@10": 0.483,
+        "MRR@10": 0.325
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.217,
+        "Recall@3": 0.5,
+        "Recall@5": 0.517,
+        "Recall@10": 0.733,
+        "MRR@10": 0.372
+      },
+      "hybrid_rrf_crossencoder": {
+        "Recall@1": 0.333,
+        "Recall@3": 0.533,
+        "Recall@5": 0.65,
+        "Recall@10": 0.733,
+        "MRR@10": 0.462
+      }
+    }
+  }
+}

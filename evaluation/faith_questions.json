@@ -98,5 +98,55 @@
     "id": "on20",
     "group": "on_topic",
     "question": "Where might we find evidence of physics beyond standard particle mixing frameworks?"
+  },
+  {
+    "id": "off01",
+    "group": "off_topic",
+    "question": "What is a good recipe for butter chicken?"
+  },
+  {
+    "id": "off02",
+    "group": "off_topic",
+    "question": "Who won the FIFA World Cup in 2022?"
+  },
+  {
+    "id": "off03",
+    "group": "off_topic",
+    "question": "How do I fix a leaking kitchen tap?"
+  },
+  {
+    "id": "off04",
+    "group": "off_topic",
+    "question": "What will the weather be like in Mumbai tomorrow?"
+  },
+  {
+    "id": "off05",
+    "group": "off_topic",
+    "question": "Which smartphone should I buy under 20,000 rupees?"
+  },
+  {
+    "id": "off06",
+    "group": "off_topic",
+    "question": "Write me a poem about the monsoon."
+  },
+  {
+    "id": "off07",
+    "group": "off_topic",
+    "question": "How do I invest in mutual funds as a beginner?"
+  },
+  {
+    "id": "off08",
+    "group": "off_topic",
+    "question": "What is the best way to learn the guitar?"
+  },
+  {
+    "id": "off09",
+    "group": "off_topic",
+    "question": "Can you recommend a good movie for the weekend?"
+  },
+  {
+    "id": "off10",
+    "group": "off_topic",
+    "question": "How do I prepare for a driving licence test?"
   }
 ]

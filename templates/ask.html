@@ -1,48 +1,110 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+
 {% block title %}Ask AI — ResearchAI{% endblock %}
 {% block shell_class %}narrow{% endblock %}
+
 {% block content %}
-<div class="page-head rise"><div class="eyebrow">Ask the assistant</div><h1>Ask a <em>research</em> question.</h1>
-  <p class="lede">The answer is written only from the most relevant papers, and every claim cites its source.</p></div>
+
+<div class="page-head rise">
+  <div class="eyebrow">Ask the assistant</div>
+  <h1>Ask a <em>research</em> question.</h1>
+  <p class="lede">
+    The answer is written only from the most relevant papers, and every claim cites its source.
+  </p>
+</div>
 
 <form method="POST" class="rise" style="--i:1" data-loading="Thinking…">
+
+  <!-- CSRF Protection -->
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
   <div class="bigsearch">
     {{ icon("sparkle") }}
-    <input type="text" name="question" value="{{ question }}" data-focus autofocus autocomplete="off" required maxlength="1000"
-           placeholder="e.g. How do graph neural networks handle over-smoothing?" aria-label="Your question">
+
+    <input type="text" name="question" value="{{ question }}" data-focus autofocus autocomplete="off" required
+      maxlength="1000" placeholder="e.g. How do graph neural networks handle over-smoothing?"
+      aria-label="Your question">
+
     <span class="kbd" title="Press / to focus">/</span>
-    <button type="submit" class="btn btn-primary">Ask</button>
+
+    <button type="submit" class="btn btn-primary">
+      Ask
+    </button>
   </div>
+
 </form>
 
 {% if not answer %}
 <div class="chips rise" style="--i:2">
-  {% for s in ["What are the main approaches to federated learning?", "How is dark matter searched for?", "What is quantum error correction?"] %}
-    <button type="button" class="chip" data-fill="{{ s }}">{{ s }}</button>
+
+  {% for s in [
+    "What are the main approaches to federated learning?",
+    "How is dark matter searched for?",
+    "What is quantum error correction?"
+  ] %}
+
+  <button type="button" class="chip" data-fill="{{ s }}">
+    {{ s }}
+  </button>
+
   {% endfor %}
+
 </div>
 {% endif %}
 
 {% if answer %}
-  {% set is_notice = (papers|length == 0) or ('temporarily unavailable' in answer) or ('daily free AI quota' in answer) %}
-  <div class="section-label">Answer</div>
-  <div class="card answer rise {{ 'notice' if is_notice }}">
-    {% if not is_notice %}<button type="button" class="btn btn-ghost btn-sm copy" data-copy="#answer-text">Copy</button>{% endif %}
-    <div id="answer-text" class="md" data-md data-cite>{{ answer }}</div>
+
+{% set is_notice = (papers|length == 0) or ('temporarily unavailable' in answer) or ('daily free AI quota' in answer) %}
+
+<div class="section-label">Answer</div>
+
+<div class="card answer rise {{ 'notice' if is_notice }}">
+
+  {% if not is_notice %}
+  <button type="button" class="btn btn-ghost btn-sm copy" data-copy="#answer-text">
+    Copy
+  </button>
+  {% endif %}
+
+  <div id="answer-text" class="md" data-md data-cite>
+    {{ answer }}
   </div>
 
-  {% if papers %}
-    <div class="section-label">Sources · {{ papers|length }} papers</div>
-    <div class="stack">
-    {% for paper in papers %}
-      <div class="source rise" id="src-{{ loop.index }}" style="--i:{{ loop.index0 }}">
-        <div class="n">{{ loop.index }}</div>
-        <div><a href="/paper/{{ paper.id }}">{{ paper.title }}</a>
-          <div class="mono muted" style="font-size:11.5px;margin-top:3px">arXiv:{{ paper.id }}</div></div>
-      </div>
-    {% endfor %}
+</div>
+
+{% if papers %}
+
+<div class="section-label">
+  Sources · {{ papers|length }} papers
+</div>
+
+<div class="stack">
+
+  {% for paper in papers %}
+
+  <div class="source rise" id="src-{{ loop.index }}" style="--i: {{ loop.index0 }};"></div>
+
+  <div class="n">{{ loop.index }}</div>
+
+  <div>
+    <a href="/paper/{{ paper.id }}">
+      {{ paper.title }}
+    </a>
+
+    <div class="mono muted" style="font-size:11.5px;margin-top:3px">
+      arXiv:{{ paper.id }}
     </div>
-  {% endif %}
+  </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
 {% endif %}
+
+{% endif %}
+
 {% endblock %}

@@ -1,33 +1,100 @@
+
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+
 {% block title %}Library — ResearchAI{% endblock %}
 {% block shell_class %}narrow{% endblock %}
+
 {% block content %}
-<div class="page-head rise"><div class="eyebrow">Library</div><h1>Saved <em>papers</em></h1></div>
+
+<div class="page-head rise">
+  <div class="eyebrow">Library</div>
+  <h1>Saved <em>papers</em></h1>
+</div>
 
 {% if papers|length >= 2 %}
-<form action="/compare" method="GET" class="card rise" style="--i:1;margin-bottom:26px" data-loading="Comparing…">
-  <div class="row" style="margin-bottom:12px">{{ icon("columns") }}<b style="font-weight:500">Compare two papers</b></div>
-  <div class="compare-grid">
-    <select class="select" name="paper1" aria-label="First paper">{% for p in papers %}<option value="{{ p.id }}">{{ p.title[:90] }}</option>{% endfor %}</select>
-    <select class="select" name="paper2" aria-label="Second paper">{% for p in papers %}<option value="{{ p.id }}" {% if loop.index == 2 %}selected{% endif %}>{{ p.title[:90] }}</option>{% endfor %}</select>
+<form action="/compare" method="GET"
+      class="card rise"
+      style="--i:1;margin-bottom:26px"
+      data-loading="Comparing…">
+
+  <div class="row" style="margin-bottom:12px">
+    {{ icon("columns") }}
+    <b style="font-weight:500">Compare two papers</b>
   </div>
-  <button type="submit" class="btn btn-primary" style="margin-top:14px">Compare {{ icon("arrow-right") }}</button>
+
+  <div class="compare-grid">
+
+    <select class="select" name="paper1" aria-label="First paper">
+      {% for p in papers %}
+      <option value="{{ p.id }}">
+        {{ p.title[:90] }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <select class="select" name="paper2" aria-label="Second paper">
+      {% for p in papers %}
+      <option value="{{ p.id }}"
+              {% if loop.index == 2 %}selected{% endif %}>
+        {{ p.title[:90] }}
+      </option>
+      {% endfor %}
+    </select>
+
+  </div>
+
+  <button type="submit" class="btn btn-primary" style="margin-top:14px">
+    Compare {{ icon("arrow-right") }}
+  </button>
 </form>
 {% endif %}
 
 <div class="stack">
-{% for paper in papers %}
-  <div class="card hover libitem rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+
+  {% for paper in papers %}
+
+  <div class="card hover libitem rise"
+       style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+
     <div>
-      <h3><a href="/paper/{{ paper.id }}">{{ paper.title }}</a></h3>
-      <p class="muted" style="font-size:13.5px;margin-top:6px">{{ paper.authors[:110] }}{% if paper.authors|length > 110 %}…{% endif %}</p>
+      <h3>
+        <a href="/paper/{{ paper.id }}">{{ paper.title }}</a>
+      </h3>
+
+      <p class="muted" style="font-size:13.5px;margin-top:6px">
+        {{ paper.authors[:110] }}{% if paper.authors|length > 110 %}…{% endif %}
+      </p>
     </div>
-    <a class="btn btn-danger btn-sm" href="/unsave/{{ paper.id }}">{{ icon("trash") }}Remove</a>
+
+    <form action="/unsave/{{ paper.id }}" method="POST">
+
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <button type="submit" class="btn btn-danger btn-sm">
+        {{ icon("trash") }} Remove
+      </button>
+
+    </form>
+
   </div>
-{% else %}
-  <div class="empty">{{ icon("bookmark") }}<h3>Your library is empty</h3><p>Save papers from their detail page and they will appear here.</p>
-    <p style="margin-top:18px"><a class="btn btn-primary" href="/search">Find papers</a></p></div>
-{% endfor %}
+
+  {% else %}
+
+  <div class="empty">
+    {{ icon("bookmark") }}
+
+    <h3>Your library is empty</h3>
+
+    <p>Save papers from their detail page and they will appear here.</p>
+
+    <p style="margin-top:18px">
+      <a class="btn btn-primary" href="/search">Find papers</a>
+    </p>
+  </div>
+
+  {% endfor %}
+
 </div>
+
 {% endblock %}

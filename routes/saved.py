@@ -1,23 +1,29 @@
-from flask import Blueprint
-from flask import session
-from flask import redirect
+
+from flask import (
+    Blueprint,
+    session,
+    redirect,
+    abort,
+    flash,
+)
 
 from models import db
 from models.paper import Paper
 from models.saved_paper import SavedPaper
 
-saved_bp = Blueprint(
-    "saved",
-    __name__
-)
 
-@saved_bp.route("/save/<paper_id>")
+saved_bp = Blueprint("saved", __name__)
+
+
+@saved_bp.route(
+    "/save/<paper_id>",
+    methods=["POST"]
+)
 def save_paper(paper_id):
 
     if "user_id" not in session:
         return redirect("/login")
 
-    # FIX: unknown paper ids now give a 404 instead of a foreign-key 500 error
     Paper.query.get_or_404(paper_id)
 
     existing = SavedPaper.query.filter_by(
@@ -33,11 +39,23 @@ def save_paper(paper_id):
         )
 
         db.session.add(saved)
-        db.session.commit()
+
+        try:
+            db.session.commit()
+
+        except Exception:
+            db.session.rollback()
+            raise
+
+    flash("Paper saved successfully.")
 
     return redirect(f"/paper/{paper_id}")
 
-@saved_bp.route("/unsave/<paper_id>")
+
+@saved_bp.route(
+    "/unsave/<paper_id>",
+    methods=["POST"]
+)
 def unsave_paper(paper_id):
 
     if "user_id" not in session:
@@ -52,5 +70,7 @@ def unsave_paper(paper_id):
 
         db.session.delete(saved)
         db.session.commit()
+
+    flash("Paper removed from saved papers.")
 
     return redirect("/saved-papers")

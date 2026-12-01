@@ -1,0 +1,268 @@
+[
+  {
+    "query": "planets in binary stars",
+    "style": "keyword",
+    "gold_paper_id": "0705.3173",
+    "gold_title": "Probing the Impact of Stellar Duplicity on Planet Occurrence with\n  Spectroscopic and Imaging Observations",
+    "semantic_rank": 10,
+    "hybrid_rank": 14,
+    "reranked_rank": 26,
+    "reranked_top3": [
+      "Terrestrial Planet Formation in Binary Star Systems",
+      "Terrestrial and Habitable Planet Formation in Binary and Multi-star\n  Systems",
+      "Observational Techniques for Detecting Planets in Binary Systems"
+    ]
+  },
+  {
+    "query": "Can a uniform one-dimensional array of identical particles perform universal computations?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.3432",
+    "gold_title": "Quantum simulators, continuous-time automata, and translationally\n  invariant systems",
+    "semantic_rank": null,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "The power of quantum systems on a line",
+      "The Complexity of Quantum Systems on a One-dimensional Chain",
+      "Controllability and universal three-qubit quantum computation with\n  trapped electron states"
+    ]
+  },
+  {
+    "query": "What magnetic mechanisms control birth rates and spatial patterns of massive star clusters?",
+    "style": "paraphrase",
+    "gold_paper_id": "0705.0634",
+    "gold_title": "Formation of OB Associations in Galaxies",
+    "semantic_rank": 28,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Binary Capture Rates for Massive Protostars",
+      "Protostellar clusters in intermediate-mass (IM) star forming regions",
+      "The effect of stellar-mass black holes on the structural evolution of\n  massive star clusters"
+    ]
+  },
+  {
+    "query": "What happens during high-energy atomic nuclei impacts according to updated microscopic simulations?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.1785",
+    "gold_title": "Three-body collisions in Boltzmann-Uehling-Uhlenbeck theory",
+    "semantic_rank": null,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Nuclear enhancement of universal dynamics of high parton densities",
+      "Effects of correlations on the total neutron-Nucleus cross section at\n  high energies",
+      "Deflection of High-Energy Cosmic Radiation Ions using a Bent Crystal\n  Shield"
+    ]
+  },
+  {
+    "query": "Can radio telescope frequencies reveal the thermal fluctuations and structural behavior of our star's outer atmospheric layer?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.0023",
+    "gold_title": "ALMA as the ideal probe of the solar chromosphere",
+    "semantic_rank": 3,
+    "hybrid_rank": 12,
+    "reranked_rank": 28,
+    "reranked_top3": [
+      "Outer jet X-ray and radio emission in R Aquarii: 1999.8 to 2004.0",
+      "High resolution radio continuum survey of M33: I. The radio maps",
+      "A search for solar-like oscillations in the Am star HD 209625"
+    ]
+  },
+  {
+    "query": "ultrafast dynamics thallium cuprate superconductor",
+    "style": "keyword",
+    "gold_paper_id": "0705.1724",
+    "gold_title": "Observation of Competing Order in a High-$T_{c}$ Superconductor with\n  Femtosecond Optical Pulses",
+    "semantic_rank": 1,
+    "hybrid_rank": 2,
+    "reranked_rank": 13,
+    "reranked_top3": [
+      "Behaviour of superconductivity energetic characteristics in\n  electron-doped cuprates. A simple model",
+      "Electronic structure of kinetic energy driven superconductors in the\n  presence of bilayer splitting",
+      "Vortex Dynamics at the Initial Stage of Resistive Transition in\n  Superconductors with Fractal Cluster Structure"
+    ]
+  },
+  {
+    "query": "What mathematical techniques guarantee valid boundary conditions for relativistic quantum Hamiltonians with critical electrostatic potentials?",
+    "style": "paraphrase",
+    "gold_paper_id": "0706.1291",
+    "gold_title": "Self-adjointness of Dirac operators via Hardy-Dirac inequalities",
+    "semantic_rank": 30,
+    "hybrid_rank": 7,
+    "reranked_rank": 22,
+    "reranked_top3": [
+      "Quantum Quenches in Extended Systems",
+      "The Exact Boundary Condition to Solve the Schrodinger Equation of Many\n  Electron System",
+      "Covariant Hamiltonian Dynamics with Negative Energy States"
+    ]
+  },
+  {
+    "query": "Which metallic substrate combinations accelerate the rapid synthesis of vertical cylindrical carbon lattices?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.0915",
+    "gold_title": "Millimeter-Thick Single-Walled Carbon Nanotube Forests: Hidden Role of\n  Catalyst Support",
+    "semantic_rank": 2,
+    "hybrid_rank": 12,
+    "reranked_rank": 19,
+    "reranked_top3": [
+      "Thermal Stability of Metallic Single-Walled Carbon Nanotubes: An O(N)\n  Tight-Binding Molecular Dynamics Simulation Study",
+      "Substrate-induced bandgap in graphene on hexagonal boron nitride",
+      "Carbon Nanostructures as an Electromechanical Bicontinuum"
+    ]
+  },
+  {
+    "query": "high temperature superconductor current voltage heating",
+    "style": "keyword",
+    "gold_paper_id": "0705.0594",
+    "gold_title": "Reply to comment on \"Essence of intrinsic tunnelling: Distinguishing\n  intrinsic features from artefacts",
+    "semantic_rank": 8,
+    "hybrid_rank": 3,
+    "reranked_rank": 13,
+    "reranked_top3": [
+      "Room-temperature ferromagnetism in nanoparticles of superconducting\n  materials",
+      "Universal temperature scaling of flux line pinning in high-temperature\n  superconducting thin films",
+      "Imaging the Two Gaps of the High-TC Superconductor Pb-Bi2Sr2CuO6+x"
+    ]
+  },
+  {
+    "query": "Does thermal dissipation explain the anomalous electrical characteristics observed in layered superconductors?",
+    "style": "paraphrase",
+    "gold_paper_id": "0705.0594",
+    "gold_title": "Reply to comment on \"Essence of intrinsic tunnelling: Distinguishing\n  intrinsic features from artefacts",
+    "semantic_rank": 9,
+    "hybrid_rank": 18,
+    "reranked_rank": 27,
+    "reranked_top3": [
+      "Electrodynamics of Josephson vortex lattice in high-temperature\n  superconductors",
+      "Anomalous c-axis transport in layered metals",
+      "Anisotropic ac dissipation at the surface of mesoscopic superconductors"
+    ]
+  },
+  {
+    "query": "What new insights into active galactic nuclei and background radiation emerge from combining space telescope observations?",
+    "style": "paraphrase",
+    "gold_paper_id": "0705.4492",
+    "gold_title": "Jets, Blazars and the EBL in the GLAST-EXIST Era",
+    "semantic_rank": 14,
+    "hybrid_rank": 29,
+    "reranked_rank": 23,
+    "reranked_top3": [
+      "Conference Summary: The Central Engine of Active Galactic Nuclei",
+      "Suzaku Observations of Active Galactic Nuclei Detected in the Swift/BAT\n  Survey: Discovery of \"New Type\" of Buried Supermassive Black Holes",
+      "The impact of radio feedback from active galactic nuclei in cosmological\n  simulations: Formation of disk galaxies"
+    ]
+  },
+  {
+    "query": "How can we reduce unnecessary leader updates in dynamic wireless node networks experiencing constant movement?",
+    "style": "paraphrase",
+    "gold_paper_id": "0706.1080",
+    "gold_title": "WACA: A Hierarchical Weighted Clustering Algorithm optimized for Mobile\n  Hybrid Networks",
+    "semantic_rank": 6,
+    "hybrid_rank": 9,
+    "reranked_rank": 13,
+    "reranked_top3": [
+      "Lifetime Improvement in Wireless Sensor Networks via Collaborative\n  Beamforming and Cooperative Transmission",
+      "Lifetime Improvement of Wireless Sensor Networks by Collaborative\n  Beamforming and Cooperative Transmission",
+      "Neighbor Discovery in Wireless Networks:A Multiuser-Detection Approach"
+    ]
+  },
+  {
+    "query": "What do ultraviolet and optical stellar surveys reveal about the spatial arrangement of peculiar evolved stars inside globular clusters?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.1393",
+    "gold_title": "A Panchromatic Study of the Globular Cluster NGC 1904. I: The Blue\n  Straggler Population",
+    "semantic_rank": 32,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Iron abundances of B-type post-Asymptotic Giant Branch stars in globular\n  clusters: Barnard 29 in M 13 and ROA 5701 in omega Cen",
+      "A near-infrared/optical/X-ray survey in the centre of sigma Orionis",
+      "The Blue Straggler Population of the Globular Cluster M5"
+    ]
+  },
+  {
+    "query": "What mathematical tools help analyze the chaotic behavior of the universe near the beginning of time?",
+    "style": "paraphrase",
+    "gold_paper_id": "0706.0463",
+    "gold_title": "The Nature of Generic Cosmological Singularities",
+    "semantic_rank": 27,
+    "hybrid_rank": 48,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Late time acceleration in 3-brane Brans-Dicke cosmology",
+      "The production of Tsallis entropy in the limit of weak chaos and a new\n  indicator of chaoticity",
+      "Search for Chaotic Behavior in a Flapping Flag"
+    ]
+  },
+  {
+    "query": "How can we formulate a non-perturbative theory of spacetime geometry in higher dimensions?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.2769",
+    "gold_title": "Towards a Background Independent Quantum Gravity in Eight Dimensions",
+    "semantic_rank": null,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Strings on AdS_2 and the High-Energy Limit of Noncritical M-Theory",
+      "A 2D model of Causal Set Quantum Gravity: The emergence of the continuum",
+      "Going beyond perturbation theory: Parametric Perturbation Theory"
+    ]
+  },
+  {
+    "query": "What are the historical roots connecting early founders to modern state assignment theories?",
+    "style": "paraphrase",
+    "gold_paper_id": "0705.1660",
+    "gold_title": "The Contextual Character of Modal Interpretations of Quantum Mechanics",
+    "semantic_rank": null,
+    "hybrid_rank": 20,
+    "reranked_rank": 11,
+    "reranked_top3": [
+      "Einstein and early 20th Century avant-garde art: points of contact?",
+      "La controverse de 1874 entre Camille Jordan et Leopold Kronecker",
+      "Kekul\\'e Cells for Molecular Computation"
+    ]
+  },
+  {
+    "query": "Where might we find evidence of physics beyond standard particle mixing frameworks?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.0076",
+    "gold_title": "CP violation in beauty decays",
+    "semantic_rank": null,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "The neighborhood of the Standard Model: mixing angles and quark-lepton\n  complementarity for three generations of non-degenerate coupled fermions",
+      "Non-commutative Renormalization",
+      "Challenges for MSSM Higgs searches at Hadron Colliders"
+    ]
+  },
+  {
+    "query": "How do general quantum channels affect bipartite correlation generation and destruction?",
+    "style": "paraphrase",
+    "gold_paper_id": "0704.1042",
+    "gold_title": "Entangling and disentangling capacities of nonlocal maps",
+    "semantic_rank": null,
+    "hybrid_rank": null,
+    "reranked_rank": null,
+    "reranked_top3": [
+      "Local purity distillation with bounded classical communication",
+      "Further results on entanglement detection and quantification from the\n  correlation matrix criterion",
+      "General sequential quantum cloning"
+    ]
+  },
+  {
+    "query": "How do we estimate high energy particle suppression in heavy ion collisions using radiative energy loss?",
+    "style": "paraphrase",
+    "gold_paper_id": "0705.4468",
+    "gold_title": "Nuclear Suppression of Jets and R_AA at the LHC",
+    "semantic_rank": 7,
+    "hybrid_rank": 26,
+    "reranked_rank": 27,
+    "reranked_top3": [
+      "Radiative heavy quark energy loss in a dynamical QCD medium",
+      "Search for color charge dependence of energy loss at RHIC",
+      "Radiative jet energy loss in a three-dimensional hydrodynamical medium\n  and high $p_T$ azimuthal asymmetry of $\\pi_0$ suppression at mid and forward\n  rapidity at RHIC"
+    ]
+  }
+]

@@ -1,15 +1,46 @@
+
+# Python virtual environments
 venv/
+env/
+.venv/
+
+# Python cache
 __pycache__/
-*.pyc
-.git/
-.env*
-env.yaml
-datasets/
-database/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and certificates
+ca.pem
+
+# IDE settings
 .vscode/
 .idea/
-.env.compose
-ca.pem
-.env.local
-pytest_cache/
-embeddings/paper_embeddings.npy
+
+# Local databases
+database/
+*.db
+*.sqlite3
+
+# Large datasets and generated embeddings
+datasets/
+embeddings/*.npy
+embeddings/*.index
+embeddings/*.pkl
+
+# Temporary files and backups
+cleanup_backup/
+*.log
+*.tmp
+
+# Git
+.git/

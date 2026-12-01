@@ -1,29 +1,57 @@
-import os
 
-from flask import Flask
+import os
+import logging
+
+from flask import Flask, render_template, session
+from sqlalchemy import text
+
 from config import Config
 from models import db
+
 from models.user import User
-from routes.auth import auth_bp
-from flask import render_template
-from flask import session
 from models.paper import Paper
+from models.chat_history import ChatHistory
+from models.saved_paper import SavedPaper
+
+from routes.auth import auth_bp
 from routes.search import search_bp
 from routes.ask import ask_bp
-from models.chat_history import ChatHistory
 from routes.history import history_bp
-from models.saved_paper import SavedPaper
 from routes.saved import saved_bp
 from routes.saved_papers import saved_papers_bp
 from routes.compare import compare_bp
 from routes.summarize import summarize_bp
 
+from services.observability import (
+    configure_logging,
+    register_request_logging,
+)
+
+from extensions import csrf, limiter
+
+
+# Configure application logging.
+configure_logging()
 
 app = Flask(__name__)
 
 app.config.from_object(Config)
 
+
+# Security extensions.
+csrf.init_app(app)
+limiter.init_app(app)
+
+
+# Initialize database.
 db.init_app(app)
+
+
+# Register request-level observability.
+register_request_logging(app)
+
+
+# Register existing blueprints.
 app.register_blueprint(auth_bp)
 app.register_blueprint(search_bp)
 app.register_blueprint(ask_bp)
@@ -33,54 +61,117 @@ app.register_blueprint(saved_papers_bp)
 app.register_blueprint(compare_bp)
 app.register_blueprint(summarize_bp)
 
+
+# Database initialization.
 with app.app_context():
     db.create_all()
 
+
+# 404 handler.
 @app.errorhandler(404)
 def not_found(error):
+
     return render_template(
-        "error.html", code=404, title="Page not found",
-        message="That page or paper does not exist."
+        "error.html",
+        code=404,
+        title="Page not found",
+        message="That page or paper does not exist.",
     ), 404
 
 
+# 500 handler.
 @app.errorhandler(500)
 def server_error(error):
+
+    logging.getLogger(__name__).exception(
+        "Unhandled application error"
+    )
+
     return render_template(
-        "error.html", code=500, title="Something went wrong",
-        message="The error has been logged. Please try again."
+        "error.html",
+        code=500,
+        title="Something went wrong",
+        message="The error has been logged. Please try again.",
     ), 500
 
 
+# Home.
 @app.route("/")
 def home():
+
     return render_template("register.html")
 
+
+# Login page.
 @app.route("/login")
 def login_page():
+
     return render_template("login.html")
 
+
+# Liveness check.
 @app.route("/healthz")
 def healthz():
-    # cheap endpoint for Render / Docker health checks (does not touch the model or the database)
-    return "ok", 200
 
+    return {
+        "status": "ok"
+    }, 200
+
+
+# Readiness check.
+@app.route("/readyz")
+def readyz():
+
+    try:
+
+        db.session.execute(
+            text("SELECT 1")
+        )
+
+        return {
+            "status": "ready",
+            "database": "connected",
+        }, 200
+
+    except Exception:
+
+        logging.getLogger(__name__).exception(
+            "Database readiness check failed"
+        )
+
+        db.session.rollback()
+
+        return {
+            "status": "not_ready",
+            "database": "unavailable",
+        }, 503
+
+
+# Dashboard.
 @app.route("/dashboard")
 def dashboard():
 
     if "user_id" not in session:
-        return "Please login first"
+        return "Please login first", 401
 
     paper_count = Paper.query.count()
-    saved_count = SavedPaper.query.filter_by(user_id=session["user_id"]).count()
+
+    saved_count = SavedPaper.query.filter_by(
+        user_id=session["user_id"]
+    ).count()
 
     return render_template(
         "dashboard.html",
         username=session["username"],
         paper_count=paper_count,
-        saved_count=saved_count
+        saved_count=saved_count,
     )
 
+
 if __name__ == "__main__":
-    # debug only when you ask for it: FLASK_DEBUG=1 python app.py
-    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
+
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 5000)),
+        debug=os.getenv("FLASK_DEBUG") == "1",
+    )

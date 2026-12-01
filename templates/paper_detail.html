@@ -2,7 +2,8 @@
 {% from "_icons.html" import icon %}
 {% block title %}{{ paper.title }} — ResearchAI{% endblock %}
 {% block content %}
-<a class="back" href="javascript:history.length > 1 ? history.back() : (location.href='/search')">{{ icon("arrow-left") }}Back</a>
+<a class="back"
+  href="javascript:history.length > 1 ? history.back() : (location.href='/search')">{{ icon("arrow-left") }}Back</a>
 <div class="paper-layout">
   <article class="rise">
     <div class="row" style="gap:6px">
@@ -10,18 +11,38 @@
     </div>
     <h1 class="paper-title">{{ paper.title }}</h1>
     <p class="authors">
-      {{ paper.authors[:240] }}{% if paper.authors|length > 240 %}… <details><summary>all authors</summary>{{ paper.authors }}</details>{% endif %}
+      {{ paper.authors[:240] }}{% if paper.authors|length > 240 %}…
+    <details>
+      <summary>all authors</summary>{{ paper.authors }}
+    </details>{% endif %}
     </p>
-    <p class="muted mono" style="font-size:12px;margin-top:10px">arXiv:{{ paper.id }}{% if paper.update_date %} · updated {{ paper.update_date }}{% endif %}</p>
+    <p class="muted mono" style="font-size:12px;margin-top:10px">arXiv:{{ paper.id }}{% if paper.update_date %} ·
+      updated {{ paper.update_date }}{% endif %}</p>
 
     <div class="row" style="margin:26px 0 30px">
+
       {% if is_saved %}
-        <a class="btn btn-ghost" href="/unsave/{{ paper.id }}">{{ icon("check") }}Saved · remove</a>
+      <form action="/unsave/{{ paper.id }}" method="POST">
+        <button type="submit" class="btn btn-ghost">
+          {{ icon("check") }} Saved · remove
+        </button>
+      </form>
       {% else %}
-        <a class="btn btn-primary" href="/save/{{ paper.id }}">{{ icon("bookmark") }}Save to library</a>
+      <form action="/save/{{ paper.id }}" method="POST">
+        <button type="submit" class="btn btn-primary">
+          {{ icon("bookmark") }} Save to library
+        </button>
+      </form>
       {% endif %}
-      <a class="btn btn-ghost" href="/summarize/{{ paper.id }}">{{ icon("sparkle") }}AI summary</a>
-      <a class="btn btn-ghost" href="https://arxiv.org/abs/{{ paper.id }}" target="_blank" rel="noopener noreferrer">{{ icon("external") }}arXiv</a>
+
+      <a class="btn btn-ghost" href="/summarize/{{ paper.id }}">
+        {{ icon("sparkle") }} AI summary
+      </a>
+
+      <a class="btn btn-ghost" href="https://arxiv.org/abs/{{ paper.id }}" target="_blank" rel="noopener noreferrer">
+        {{ icon("external") }} arXiv
+      </a>
+
     </div>
 
     <div class="section-label">Abstract</div>
@@ -32,9 +53,10 @@
     <div class="card">
       <h3>Similar papers</h3>
       {% for rec in recommendations %}
-        <div class="rec"><a href="/paper/{{ rec.id }}">{{ rec.title }}</a><span class="mono">arXiv:{{ rec.id }}</span></div>
+      <div class="rec"><a href="/paper/{{ rec.id }}">{{ rec.title }}</a><span class="mono">arXiv:{{ rec.id }}</span>
+      </div>
       {% else %}
-        <p class="muted" style="font-size:13.5px">No similar papers found.</p>
+      <p class="muted" style="font-size:13.5px">No similar papers found.</p>
       {% endfor %}
     </div>
   </aside>

@@ -718,5 +718,148 @@
     "max_similarity": 0.7692,
     "skipped_llm": false,
     "threshold": 0.55
+  },
+  {
+    "id": "off01",
+    "group": "off_topic",
+    "question": "What is a good recipe for butter chicken?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.497,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off02",
+    "group": "off_topic",
+    "question": "Who won the FIFA World Cup in 2022?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.5232,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off03",
+    "group": "off_topic",
+    "question": "How do I fix a leaking kitchen tap?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.5497,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off04",
+    "group": "off_topic",
+    "question": "What will the weather be like in Mumbai tomorrow?",
+    "answer": "The available papers do not contain sufficient information to answer what the weather will be like in Mumbai tomorrow.",
+    "sources": [
+      {
+        "id": "0705.2836",
+        "title": "Atmospheric dynamics of Pegasi planets",
+        "abstract": "We present three-dimensional numerical simulations of the atmospheric dynamics of close-orbiting planets such as HD209458b. Our simulations show that winds of several km/sec and day-night temperature differences reaching 500-1000 K are possible at and above the photosphere. The circulation takes the form of a broad superrotating (eastward) equatorial jet. At 0.1-1 bar, the superrotation blows the hottest regions of the atmosphere downwind by 60 degrees of longitude, but at lower pressures the temperature pattern tracks the stellar illumination. We predict factors of several variation in the infrared flux received at Earth throughout an orbital cycle; if the photosphere is deep enough (>50-100 mbar pressure), the peak infrared emission should lead the time of secondary eclipse by 10 hours or more. Dynamics plays a key role in shaping the spectrum, clouds, chemistry, and long-term planetary evolution."
+      }
+    ],
+    "max_similarity": 0.553,
+    "skipped_llm": false,
+    "threshold": 0.55
+  },
+  {
+    "id": "off05",
+    "group": "off_topic",
+    "question": "Which smartphone should I buy under 20,000 rupees?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.531,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off06",
+    "group": "off_topic",
+    "question": "Write me a poem about the monsoon.",
+    "answer": "The available papers do not contain sufficient information to write a poem about the monsoon.",
+    "sources": [
+      {
+        "id": "0705.2228",
+        "title": "The Answer is Blowing in the Wind",
+        "abstract": "A 'News & Views' article -- no abstract."
+      },
+      {
+        "id": "0705.1192",
+        "title": "Indian Cosmological Ideas",
+        "abstract": "This paper, third in the series on Indian tradition of physics, describes conceptions of the cosmos with ideas that are clearly spelt out in texts such as Yoga Vasishtha.In particular, the conception of multiple universes that occurs often in this text will be examined in the framework of the Indian physics. The other surprising concepts that are discussed include flow of time and its variability with respect to different observers, and the possibility of passage across universes."
+      }
+    ],
+    "max_similarity": 0.5654,
+    "skipped_llm": false,
+    "threshold": 0.55
+  },
+  {
+    "id": "off07",
+    "group": "off_topic",
+    "question": "How do I invest in mutual funds as a beginner?",
+    "answer": "The available papers do not contain sufficient information to answer how to invest in mutual funds as a beginner.",
+    "sources": [
+      {
+        "id": "0705.0053",
+        "title": "Mutual Fund Theorems when Minimizing the Probability of Lifetime Ruin",
+        "abstract": "We show that the mutual fund theorems of Merton (1971) extend to the problem of optimal investment to minimize the probability of lifetime ruin. We obtain two such theorems by considering a financial market both with and without a riskless asset for random consumption. The striking result is that we obtain two-fund theorems despite the additional source of randomness from consumption."
+      },
+      {
+        "id": "0705.0076",
+        "title": "Deterministic Factors of Stock Networks based on Cross-correlation in Financial Market",
+        "abstract": "The stock market has been known to form homogeneous stock groups with a higher correlation among different stocks according to common economic factors that influence individual stocks. We investigate the role of common economic factors in the market in the formation of stock networks, using the arbitrage pricing model reflecting essential properties of common economic factors. We find that the degree of consistency between real and model stock networks increases as additional common economic factors are incorporated into our model. Furthermore, we find that individual stocks with a large number of links to other stocks in a network are more highly correlated with common economic factors than those with a small number of links. This suggests that common economic factors in the stock market can be understood in terms of deterministic factors."
+      },
+      {
+        "id": "0704.0567",
+        "title": "Yield Curve Shapes and the Asymptotic Short Rate Distribution in Affine One-Factor Models",
+        "abstract": "We consider a model for interest rates, where the short rate is given by a time-homogenous, one-dimensional affine process in the sense of Duffie, Filipovic and Schachermayer. We show that in such a model yield curves can only be normal, inverse or humped (i.e. endowed with a single local maximum). Each case can be characterized by simple conditions on the present short rate. We give conditions under which the short rate process will converge to a limit distribution and describe the limit distribution in terms of its cumulant generating function. We apply our results to the Vasicek model, the CIR model, a CIR model with added jumps and a model of Ornstein-Uhlenbeck type."
+      },
+      {
+        "id": "0704.1976",
+        "title": "Information-Based Asset Pricing",
+        "abstract": "A new framework for asset price dynamics is introduced in which the concept of noisy information about future cash flows is used to derive the price processes. In this framework an asset is defined by its cash-flow structure. Each cash flow is modelled by a random variable that can be expressed as a function of a collection of independent random variables called market factors. With each such \"X-factor\" we associate a market information process, the values of which are accessible to market agents. Each information process is a sum of two terms; one contains true information about the value of the market factor; the other represents \"noise\". The noise term is modelled by an independent Brownian bridge. The market filtration is assumed to be that generated by the aggregate of the independent information processes. The price of an asset is given by the expectation of the discounted cash flows in the risk-neutral measure, conditional on the information provided by the market filtration. When the cash flows are the dividend payments associated with equities, an explicit model is obtained for the share-price, and the prices of options on dividend-paying assets are derived. Remarkably, the resulting formula for the price of a European call option is of the Black-Scholes-Merton type. The information-based framework also generates a natural explanation for the origin of stochastic volatility."
+      },
+      {
+        "id": "0705.1949",
+        "title": "Correlated multi-asset portfolio optimisation with transaction cost",
+        "abstract": "We employ perturbation analysis technique to study multi-asset portfolio optimisation with transaction cost. We allow for correlations in risky assets and obtain optimal trading methods for general utility functions. Our analytical results are supported by numerical simulations in the context of the Long Term Growth Model."
+      }
+    ],
+    "max_similarity": 0.6554,
+    "skipped_llm": false,
+    "threshold": 0.55
+  },
+  {
+    "id": "off08",
+    "group": "off_topic",
+    "question": "What is the best way to learn the guitar?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.525,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off09",
+    "group": "off_topic",
+    "question": "Can you recommend a good movie for the weekend?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.4665,
+    "skipped_llm": true,
+    "threshold": 0.55
+  },
+  {
+    "id": "off10",
+    "group": "off_topic",
+    "question": "How do I prepare for a driving licence test?",
+    "answer": "I couldn't find papers in the collection that are relevant to this question.",
+    "sources": [],
+    "max_similarity": 0.5385,
+    "skipped_llm": true,
+    "threshold": 0.55
   }
 ]

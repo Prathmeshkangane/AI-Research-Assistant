@@ -120,66 +120,6 @@
     "max_similarity": 0.7692
   },
   {
-    "id": "on21",
-    "group": "on_topic",
-    "question": "Can radio telescope frequencies reveal the thermal fluctuations and structural behavior of our star's outer atmospheric layer?",
-    "max_similarity": 0.782
-  },
-  {
-    "id": "on22",
-    "group": "on_topic",
-    "question": "What are the chemical compositions of extremely deficient star-forming systems found in sky surveys?",
-    "max_similarity": 0.7486
-  },
-  {
-    "id": "on23",
-    "group": "on_topic",
-    "question": "Under what conditions do longitudinal currents trigger perturbations along stellar plasma conduits?",
-    "max_similarity": 0.7659
-  },
-  {
-    "id": "on24",
-    "group": "on_topic",
-    "question": "How can we formulate a non-perturbative theory of spacetime geometry in higher dimensions?",
-    "max_similarity": 0.7861
-  },
-  {
-    "id": "on25",
-    "group": "on_topic",
-    "question": "What are the historical roots connecting early founders to modern state assignment theories?",
-    "max_similarity": 0.6093
-  },
-  {
-    "id": "on26",
-    "group": "on_topic",
-    "question": "How do we efficiently recognize networks built through sequential vertex additions with homogeneous neighborhoods?",
-    "max_similarity": 0.7795
-  },
-  {
-    "id": "on27",
-    "group": "on_topic",
-    "question": "What keeps a liquid globule floating on a vibrating pool instead of merging immediately?",
-    "max_similarity": 0.7087
-  },
-  {
-    "id": "on28",
-    "group": "on_topic",
-    "question": "Can a flat spacetime framework solve black hole singularities and cosmological flatness?",
-    "max_similarity": 0.7758
-  },
-  {
-    "id": "on29",
-    "group": "on_topic",
-    "question": "How accurately do neural networks and geographic information systems forecast vegetation changes in rugged terrain?",
-    "max_similarity": 0.7699
-  },
-  {
-    "id": "on30",
-    "group": "on_topic",
-    "question": "How can lattice structures protect vehicles in space from high energy cosmic particle impacts?",
-    "max_similarity": 0.7669
-  },
-  {
     "id": "off01",
     "group": "off_topic",
     "question": "What is a good recipe for butter chicken?",
