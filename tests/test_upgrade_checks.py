@@ -72,8 +72,19 @@ def test_empty_question_is_handled(app_ctx):
 def test_invalid_long_question_is_rejected(client):
     FakeGemini.prompts.clear()
 
+    from services import fulltext_service
+    fulltext_service.schedule_paper_indexing = lambda *a, **k: None
+
+    with client.session_transaction() as s:
+        s["user_id"], s["username"] = 1, "alice"
+
+    from models import db
+    from models.user import User
+    db.session.add(User(id=1, username="alice", email="a@example.com", password_hash="x"))
+    db.session.commit()
+
     response = client.post(
-        "/ask",
+        "/paper/p0/ask",
         data={"question": "A" * 1001},
     )
 

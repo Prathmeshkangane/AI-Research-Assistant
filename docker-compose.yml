@@ -1,45 +1,75 @@
+# AI Research Assistant: web + MySQL + Qdrant + MLflow
+#
+#   copy .env.example .env      (edit SECRET_KEY, passwords, GEMINI_API_KEY)
+#   docker compose up -d --build
+#   python scripts/smoke_test_stack.py --mlflow http://localhost:5001 --qdrant http://localhost:6333
+#
+# Data is NOT created by compose: restore your MySQL dump and mount ./embeddings (see README).
+
 services:
   db:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:-research_assistant}
     volumes:
       - mysql_data:/var/lib/mysql
-    networks:
-      - app-net
-    ports:
-      - "3307:3306"
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 12
+    ports:
+      - "127.0.0.1:3307:3306"      # host port 3307 so it does not clash with a local MySQL
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    restart: unless-stopped
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+
+  mlflow:
+    image: python:3.11-slim
+    restart: unless-stopped
+    # --allowed-hosts is REQUIRED: MLflow 3.x rejects requests whose Host header is not listed
+    # (the web container calls http://mlflow:5000).
+    command: >
+      sh -c "pip install --no-cache-dir mlflow==3.18.0 &&
+             mlflow server --host 0.0.0.0 --port 5000
+             --backend-store-uri sqlite:////mlflow/mlflow.db
+             --artifacts-destination /mlflow/artifacts --serve-artifacts
+             --allowed-hosts mlflow,mlflow:5000,localhost,localhost:5001,127.0.0.1:5001"
+    volumes:
+      - mlflow_data:/mlflow
+    ports:
+      - "127.0.0.1:5001:5000"
 
   web:
     build: .
     restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      QDRANT_URL: http://qdrant:6333
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      EMBEDDINGS_DIR: /app/embeddings
     depends_on:
       db:
         condition: service_healthy
-    environment:
-      SECRET_KEY: ${SECRET_KEY}
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
-      DB_HOST: db
-      DB_PORT: "3306"
-      DB_NAME: ${DB_NAME}
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      qdrant:
+        condition: service_started
+    volumes:
+      - ./embeddings:/app/embeddings:ro
+      - hf_cache:/hf-cache
     ports:
-      - "5000:8080"
-    networks:
-      - app-net
+      - "127.0.0.1:5000:5000"
 
 volumes:
   mysql_data:
-
-networks:
-  app-net:
+  qdrant_storage:
+  mlflow_data:
+  hf_cache:

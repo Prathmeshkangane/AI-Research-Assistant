@@ -22,8 +22,12 @@
   {% endfor %}
 </div>
 
+{% if outcome and outcome.notice and papers %}
+<div class="card answer notice rise" style="margin-top:18px">{{ outcome.notice }}</div>
+{% endif %}
+
 {% if papers %}
-  <div class="section-label">{{ papers|length }} results for “{{ query }}”</div>
+  <div class="section-label">{{ papers|length }} results for “{{ outcome.used_query if outcome else query }}”</div>
   <div class="stack">
   {% for paper in papers %}
     <article class="card hover result rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
@@ -35,12 +39,34 @@
           {% for cat in paper.categories.split()[:4] %}<span class="tag">{{ cat }}</span>{% endfor %}
           <span class="tag" style="border-color:transparent;background:none;color:var(--muted)">arXiv:{{ paper.id }}</span>
         </div>
+
+        <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="/paper/{{ paper.id }}/ask">{{ icon("sparkle") }} Ask about this paper</a>
+          <a class="btn btn-ghost btn-sm" href="https://arxiv.org/pdf/{{ paper.id }}" target="_blank" rel="noopener noreferrer">{{ icon("external") }} View PDF</a>
+          <a class="btn btn-ghost btn-sm" href="https://arxiv.org/abs/{{ paper.id }}" target="_blank" rel="noopener noreferrer">{{ icon("external") }} arXiv</a>
+          {% if session.get('user_id') %}
+            {% if paper.id in saved_ids %}
+              <form action="/unsave/{{ paper.id }}" method="POST" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm">{{ icon("check") }} Saved · remove</button>
+              </form>
+            {% else %}
+              <form action="/save/{{ paper.id }}" method="POST" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm">{{ icon("bookmark") }} Save paper</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <a class="btn btn-ghost btn-sm" href="/login">{{ icon("bookmark") }} Save paper</a>
+          {% endif %}
+        </div>
       </div>
     </article>
   {% endfor %}
   </div>
 {% elif query %}
-  <div class="empty">{{ icon("search") }}<h3>No papers found</h3><p>Try describing the idea differently, or use fewer words.</p></div>
+  <div class="empty">{{ icon("search") }}<h3>No papers found</h3>
+    <p>{{ outcome.notice if outcome and outcome.notice else "Try describing the idea differently, or use fewer words." }}</p></div>
 {% else %}
   <div class="empty">{{ icon("search") }}<h3>Search the collection</h3><p>Results are ranked by semantic similarity, so full questions work too.</p></div>
 {% endif %}

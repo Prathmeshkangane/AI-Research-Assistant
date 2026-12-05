@@ -1,4 +1,5 @@
-
+# ---- Web application (runtime) -------------------------------------------
+# Everything the Flask app needs.  `pip install -r requirements.txt`
 sentence-transformers
 Flask
 Flask-SQLAlchemy
@@ -16,3 +17,9 @@ google-generativeai
 gunicorn==21.2.0
 cryptography
 faiss-cpu
+pymupdf
+rank-bm25
+qdrant-client>=1.12,<2
+langgraph>=1.2,<2
+psutil
+pydantic>=2,<3

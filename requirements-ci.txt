@@ -1,0 +1,26 @@
+# Dependencies for CI only (no torch / sentence-transformers: tests use fakes).
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+WTForms
+Flask-Limiter
+PyMySQL
+python-dotenv
+Werkzeug
+pandas
+numpy
+bcrypt
+google-generativeai
+cryptography
+faiss-cpu
+pymupdf
+rank-bm25
+qdrant-client>=1.12,<2
+langgraph>=1.2,<2
+psutil
+pydantic>=2,<3
+mlflow>=3.18,<4
+ragas==0.4.4
+deepeval==4.3.7
+pytest

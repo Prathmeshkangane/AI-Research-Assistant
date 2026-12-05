@@ -7,6 +7,8 @@ from flask import (
     flash,
 )
 
+from sqlalchemy.exc import IntegrityError
+
 from models import db
 from models.paper import Paper
 from models.saved_paper import SavedPaper
@@ -42,6 +44,10 @@ def save_paper(paper_id):
 
         try:
             db.session.commit()
+
+        except IntegrityError:
+            # Saved twice at the same moment (unique constraint): already saved, nothing to do.
+            db.session.rollback()
 
         except Exception:
             db.session.rollback()

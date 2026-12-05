@@ -26,3 +26,9 @@ class SavedPaper(db.Model):
         db.DateTime,
         default=datetime.utcnow
     )
+
+    # A user can save a paper once. NOTE: db.create_all() does not add this to an
+    # EXISTING MySQL table - run scripts/migrate_phase3.py once.
+    __table_args__ = (
+        db.UniqueConstraint("user_id", "paper_id", name="uq_saved_user_paper"),
+    )

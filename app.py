@@ -1,4 +1,3 @@
-
 import os
 import logging
 
@@ -12,15 +11,22 @@ from models.user import User
 from models.paper import Paper
 from models.chat_history import ChatHistory
 from models.saved_paper import SavedPaper
+from models.search_history import SearchHistory
+from models.paper_qa import PaperQA
+from models.reading_note import ReadingNote
 
 from routes.auth import auth_bp
 from routes.search import search_bp
-from routes.ask import ask_bp
+from routes.paper_qa import paper_qa_bp
+from routes.notes import notes_bp
 from routes.history import history_bp
 from routes.saved import saved_bp
 from routes.saved_papers import saved_papers_bp
 from routes.compare import compare_bp
 from routes.summarize import summarize_bp
+from routes.api import api_bp
+from routes.research import research_bp
+from models.paper_chunk import PaperChunk, PaperIndexStatus
 
 from services.observability import (
     configure_logging,
@@ -54,17 +60,25 @@ register_request_logging(app)
 # Register existing blueprints.
 app.register_blueprint(auth_bp)
 app.register_blueprint(search_bp)
-app.register_blueprint(ask_bp)
+app.register_blueprint(paper_qa_bp)
+app.register_blueprint(notes_bp)
 app.register_blueprint(history_bp)
 app.register_blueprint(saved_bp)
 app.register_blueprint(saved_papers_bp)
 app.register_blueprint(compare_bp)
 app.register_blueprint(summarize_bp)
+app.register_blueprint(api_bp)
+app.register_blueprint(research_bp)
 
 
 # Database initialization.
 with app.app_context():
     db.create_all()
+
+    # Warn (never fail) when MySQL and the single FAISS index disagree.
+    from services.index_status import log_index_status
+
+    log_index_status()
 
 
 # 404 handler.

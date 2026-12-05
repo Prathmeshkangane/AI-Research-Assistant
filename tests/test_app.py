@@ -1,3 +1,4 @@
+import pytest
 from models import db
 from models.chat_history import ChatHistory
 from models.saved_paper import SavedPaper
@@ -51,8 +52,9 @@ def test_rag_prompt_has_numbered_sources_and_returns_them(app_ctx):
     assert answer == "Answer [1]." and [p.id for p in papers] == ["p0", "p1"]
     prompt = FakeGemini.prompts[0]
 
-    assert '<UNTRUSTED_RESEARCH_PAPER number="1">' in prompt
-    assert '<UNTRUSTED_RESEARCH_PAPER number="2">' in prompt
+    # rag_service.build_prompt labels each source with citation="[n]".
+    assert '<UNTRUSTED_RESEARCH_PAPER\ncitation="[1]"' in prompt
+    assert '<UNTRUSTED_RESEARCH_PAPER\ncitation="[2]"' in prompt
     assert "Title:\nTitle p0" in prompt
     assert "Title:\nTitle p1" in prompt
 
@@ -128,26 +130,47 @@ def test_passwords_are_stored_hashed(client):
     assert User.query.first().password_hash.startswith("$2")
 
 
-# ---------------- ask (regression for the empty-question crash) ----------------
-def test_ask_with_empty_question_does_not_crash_or_save(logged_in):
-    r = logged_in.post("/ask", data={"question": "   "})
+# ---------------- ask about a paper (replaces the removed generic Ask AI) ----------------
+GOOD_ANSWER = (
+    '{"answer": "Depth causes over-smoothing in graph neural networks [S1].", "supported": true, '
+    '"citations": [{"source": "S1", "quote": "depth causes over-smoothing on citation benchmarks"}]}'
+)
+
+
+@pytest.fixture()
+def paper_with_abstract(app_ctx, monkeypatch):
+    from models import db
+    from models.paper import Paper
+    from services import fulltext_service
+    monkeypatch.setattr(fulltext_service, "schedule_paper_indexing", lambda *a, **k: None)
+    paper = db.session.get(Paper, "p0")
+    paper.abstract = "We study graph neural networks and show that depth causes over-smoothing on citation benchmarks."
+    db.session.commit()
+    return paper
+
+
+def test_paper_ask_with_empty_question_does_not_crash_or_save(logged_in, paper_with_abstract):
+    from models.paper_qa import PaperQA
+    r = logged_in.post("/paper/p0/ask", data={"question": "   "})
     assert r.status_code == 200
-    assert ChatHistory.query.count() == 0
+    assert PaperQA.query.count() == 0
 
 
-def test_ask_saves_history_for_logged_in_user(logged_in):
-    FakeIndex.next = ([0.2], [0])
-    r = logged_in.post("/ask", data={"question": "explain p0"})
+def test_paper_ask_saves_history_for_logged_in_user(logged_in, paper_with_abstract):
+    from models.paper_qa import PaperQA
+    FakeGemini.reply = GOOD_ANSWER
+    r = logged_in.post("/paper/p0/ask", data={"question": "What does depth do?"})
     assert r.status_code == 200
-    chat = ChatHistory.query.one()
-    assert chat.question == "explain p0" and chat.answer == "Answer [1]."
+    row = PaperQA.query.one()
+    assert row.question == "What does depth do?" and row.status == "answered" and "over-smoothing" in row.answer
 
 
-def test_ask_does_not_save_failure_messages_in_history(logged_in):
-    FakeIndex.next = ([0.2], [0])
+def test_paper_ask_does_not_pretend_when_the_llm_is_down(logged_in, paper_with_abstract):
+    from models.paper_qa import PaperQA
     FakeGemini.fail = True
-    logged_in.post("/ask", data={"question": "explain p0"})
-    assert ChatHistory.query.count() == 0
+    logged_in.post("/paper/p0/ask", data={"question": "What does depth do?"})
+    row = PaperQA.query.one()
+    assert row.status == "error" and row.reason == "llm_unavailable"
 
 
 # ---------------- saved papers ----------------
@@ -212,14 +235,20 @@ def test_all_pages_render(logged_in):
     db.session.commit()
     logged_in.post("/save/p0")
     logged_in.post("/save/p1")
-    pages = ["/dashboard", "/search", "/search?q=graph", "/paper/p0", "/saved-papers", "/ask",
+    pages = ["/dashboard", "/search", "/search?q=graph", "/paper/p0", "/saved-papers", "/paper/p0/ask",
              "/history", "/summarize/p0", "/compare?paper1=p0&paper2=p1"]
     for url in pages:
         r = logged_in.get(url)
         assert r.status_code == 200, url
         assert b"ResearchAI" in r.data, url
-    r = logged_in.post("/ask", data={"question": "explain p0"})
-    assert r.status_code == 200 and b'id="src-1"' in r.data
+    from models import db as _db
+    from models.paper import Paper as _Paper
+    _db.session.get(_Paper, "p0").abstract = (
+        "We study graph neural networks and show that depth causes over-smoothing on citation benchmarks.")
+    _db.session.commit()
+    FakeGemini.reply = GOOD_ANSWER
+    r = logged_in.post("/paper/p0/ask", data={"question": "What does depth do?"})
+    assert r.status_code == 200 and b"Where this comes from" in r.data
 
 
 def test_auth_pages_render_without_login(client):

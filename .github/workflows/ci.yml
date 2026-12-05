@@ -1,15 +1,50 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  test:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      # Only the light libraries: the tests fake torch / FAISS / Gemini on purpose.
-      - run: pip install flask flask-sqlalchemy pymysql bcrypt python-dotenv cryptography pytest numpy
-      - run: pytest -q
+          cache-dependency-path: requirements-ci.txt
+
+      # sentence-transformers / torch are NOT installed: the tests replace them with fakes
+      # (tests/conftest.py), so this job needs no GPU, MySQL, Qdrant server or API key.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      - name: Syntax check (every .py file compiles)
+        run: python -m compileall -q app.py config.py extensions.py models routes services scripts evaluation tests
+
+      # 1) cheapest: unresolved imports, blueprints, pages, docs/script drift, tracked secrets
+      - name: Smoke gate
+        run: python -m pytest -q tests/test_smoke_gate.py
+
+      # 2) golden regression cases: guardrails, grounding / abstention, Ask-AI-removed, no corpus tiers
+      - name: Quality gate
+        run: python -m pytest -q -m quality
+
+      # 3) everything
+      - name: Full test suite
+        run: python -m pytest -q
+        env:
+          SECRET_KEY: ci-only-not-a-secret
+          GEMINI_API_KEY: ci-fake-key
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"

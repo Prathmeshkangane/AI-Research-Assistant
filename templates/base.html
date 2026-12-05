@@ -39,8 +39,8 @@
           {{ icon("search") }}Search
         </a>
 
-        <a href="/ask" class="{{ 'active' if request.path == '/ask' }}">
-          {{ icon("sparkle") }}Ask AI
+        <a href="/research" class="{{ 'active' if request.path == '/research' }}">
+          {{ icon("sparkle") }}Research
         </a>
 
         <a href="/saved-papers" class="{{ 'active' if request.path in ('/saved-papers', '/compare') }}">
@@ -106,7 +106,7 @@
 
   <footer class="footer">
     Semantic search over a
-    <span>10,000-paper arXiv subset</span>
+    <span>35,000-paper arXiv collection</span>
     · answers cite the papers they use
   </footer>
 

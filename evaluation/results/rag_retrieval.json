@@ -1,0 +1,122 @@
+{
+  "configs": [
+    {
+      "config": "faiss-dense",
+      "mode": "dense",
+      "backend": "faiss",
+      "n_queries": 3,
+      "metrics": {
+        "Recall@1": 0.667,
+        "Precision@1": 0.667,
+        "Recall@3": 0.667,
+        "Precision@3": 0.222,
+        "Recall@5": 0.667,
+        "Precision@5": 0.133,
+        "Recall@10": 1.0,
+        "Precision@10": 0.1,
+        "MRR@10": 0.7,
+        "NDCG@10": 0.763
+      },
+      "latency_ms": {
+        "p50": 95.297,
+        "p95": 490.015,
+        "mean": 225.209
+      },
+      "by_style": {
+        "legacy": {
+          "n": 3,
+          "Recall@1": 0.667,
+          "Precision@1": 0.667,
+          "Recall@3": 0.667,
+          "Precision@3": 0.222,
+          "Recall@5": 0.667,
+          "Precision@5": 0.133,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.7,
+          "NDCG@10": 0.763
+        }
+      },
+      "corpus_size": 35000
+    },
+    {
+      "config": "bm25",
+      "mode": "bm25",
+      "backend": null,
+      "n_queries": 3,
+      "metrics": {
+        "Recall@1": 0.333,
+        "Precision@1": 0.333,
+        "Recall@3": 0.667,
+        "Precision@3": 0.222,
+        "Recall@5": 0.667,
+        "Precision@5": 0.133,
+        "Recall@10": 1.0,
+        "Precision@10": 0.1,
+        "MRR@10": 0.542,
+        "NDCG@10": 0.649
+      },
+      "latency_ms": {
+        "p50": 520.724,
+        "p95": 9770.114,
+        "mean": 3565.415
+      },
+      "by_style": {
+        "legacy": {
+          "n": 3,
+          "Recall@1": 0.333,
+          "Precision@1": 0.333,
+          "Recall@3": 0.667,
+          "Precision@3": 0.222,
+          "Recall@5": 0.667,
+          "Precision@5": 0.133,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.542,
+          "NDCG@10": 0.649
+        }
+      },
+      "corpus_size": 35000
+    },
+    {
+      "config": "hybrid-faiss",
+      "mode": "hybrid",
+      "backend": "faiss",
+      "n_queries": 3,
+      "metrics": {
+        "Recall@1": 0.667,
+        "Precision@1": 0.667,
+        "Recall@3": 0.667,
+        "Precision@3": 0.222,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "Recall@10": 1.0,
+        "Precision@10": 0.1,
+        "MRR@10": 0.75,
+        "NDCG@10": 0.81
+      },
+      "latency_ms": {
+        "p50": 386.098,
+        "p95": 424.17,
+        "mean": 384.712
+      },
+      "by_style": {
+        "legacy": {
+          "n": 3,
+          "Recall@1": 0.667,
+          "Precision@1": 0.667,
+          "Recall@3": 0.667,
+          "Precision@3": 0.222,
+          "Recall@5": 1.0,
+          "Precision@5": 0.2,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.75,
+          "NDCG@10": 0.81
+        }
+      },
+      "corpus_size": 35000
+    }
+  ],
+  "generated_at": "2026-12-05 00:55:15"
+}

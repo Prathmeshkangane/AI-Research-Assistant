@@ -44,3 +44,25 @@ cleanup_backup/
 
 # Git
 .git/
+embeddings/fulltext.index
+embeddings/fulltext.index.tmp
+
+# Qdrant local/embedded storage and Docker volume data
+embeddings/qdrant_local/
+qdrant_storage/
+
+# MLflow, experiments and embedding work files
+mlflow.db
+mlruns/
+mlartifacts/
+embeddings_experiments/
+embeddings/_pending/
+embeddings/backup-*/
+
+# embeddings, local indexes, and eval caches
+embeddings/
+embeddings_experiments/
+.deepeval/
+*.index
+*.npy
+*.pkl

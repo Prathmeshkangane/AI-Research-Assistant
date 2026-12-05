@@ -23,30 +23,65 @@
 
       {% if is_saved %}
       <form action="/unsave/{{ paper.id }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn btn-ghost">
           {{ icon("check") }} Saved · remove
         </button>
       </form>
       {% else %}
       <form action="/save/{{ paper.id }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn btn-primary">
           {{ icon("bookmark") }} Save to library
         </button>
       </form>
       {% endif %}
 
+      <a class="btn btn-primary" href="/paper/{{ paper.id }}/ask">
+        {{ icon("sparkle") }} Ask about this paper
+      </a>
+
       <a class="btn btn-ghost" href="/summarize/{{ paper.id }}">
         {{ icon("sparkle") }} AI summary
+      </a>
+
+
+      <a class="btn btn-ghost" href="https://arxiv.org/pdf/{{ paper.id }}" target="_blank" rel="noopener noreferrer">
+        {{ icon("external") }} View PDF
       </a>
 
       <a class="btn btn-ghost" href="https://arxiv.org/abs/{{ paper.id }}" target="_blank" rel="noopener noreferrer">
         {{ icon("external") }} arXiv
       </a>
 
+
     </div>
 
     <div class="section-label">Abstract</div>
     <p class="abstract">{{ paper.abstract }}</p>
+
+    <div class="section-label">Cite</div>
+    <div class="card">
+      {% for fmt, label in [("bibtex", "BibTeX"), ("apa", "APA"), ("plain", "Plain text")] %}
+      <details {% if loop.first %}open{% endif %} style="margin-bottom:10px">
+        <summary><b style="font-weight:500">{{ label }}</b></summary>
+        <pre id="cite-{{ fmt }}" class="mono" style="white-space:pre-wrap;font-size:12.5px;margin:10px 0">{{ citations[fmt] }}</pre>
+        <button type="button" class="btn btn-ghost btn-sm" data-copy="#cite-{{ fmt }}">Copy</button>
+      </details>
+      {% endfor %}
+      <p class="muted" style="font-size:12.5px;margin-top:8px">Generated from arXiv metadata: check authors and year before submitting.</p>
+    </div>
+
+    {% if is_saved %}
+    <div class="section-label">My reading notes</div>
+    <form action="/paper/{{ paper.id }}/note" method="POST" class="card">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="/paper/{{ paper.id }}">
+      <textarea name="note" rows="5" maxlength="5000" class="select" style="width:100%"
+                placeholder="Your private notes on this paper…" aria-label="Reading notes">{{ note or '' }}</textarea>
+      <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px">Save note</button>
+    </form>
+    {% endif %}
   </article>
 
   <aside class="side rise" style="--i:2">

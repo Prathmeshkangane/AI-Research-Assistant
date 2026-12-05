@@ -39,7 +39,10 @@ class FakeIndex:
 
 
 fake_faiss = types.ModuleType("faiss")
+import importlib.machinery
+fake_faiss.__spec__ = importlib.machinery.ModuleSpec("faiss", None)   # libs such as `datasets` call find_spec("faiss")
 fake_faiss.read_index = lambda path: FakeIndex()
+fake_faiss.__spec__ = importlib.machinery.ModuleSpec("faiss", None)
 sys.modules["faiss"] = fake_faiss
 
 
@@ -50,6 +53,7 @@ class FakeSentenceTransformer:
 
 fake_st = types.ModuleType("sentence_transformers")
 fake_st.SentenceTransformer = FakeSentenceTransformer
+fake_st.__spec__ = importlib.machinery.ModuleSpec("sentence_transformers", None)
 sys.modules["sentence_transformers"] = fake_st
 
 
@@ -64,6 +68,7 @@ class FakeTextEmbedding:
 
 fake_fastembed = types.ModuleType("fastembed")
 fake_fastembed.TextEmbedding = FakeTextEmbedding
+fake_fastembed.__spec__ = importlib.machinery.ModuleSpec("fastembed", None)
 sys.modules["fastembed"] = fake_fastembed
 
 
@@ -86,9 +91,19 @@ class _FakeModel:
 fake_genai = types.ModuleType("google.generativeai")
 fake_genai.configure = lambda **k: None
 fake_genai.GenerativeModel = _FakeModel
-fake_google = types.ModuleType("google")
+
+# Attach the fake to the REAL "google" namespace package when it exists.
+# Replacing the whole package hides google.protobuf, which qdrant-client
+# (and the real google-generativeai) import.
+try:
+    import google as fake_google
+except ImportError:
+    fake_google = types.ModuleType("google")
+    fake_google.__spec__ = importlib.machinery.ModuleSpec("google", None)
+    sys.modules["google"] = fake_google
+
 fake_google.generativeai = fake_genai
-sys.modules["google"] = fake_google
+fake_genai.__spec__ = importlib.machinery.ModuleSpec("google.generativeai", None)
 sys.modules["google.generativeai"] = fake_genai
 
 
@@ -101,6 +116,10 @@ def app_ctx():
     app.config["TESTING"] = True
     app.config["WTF_CSRF_ENABLED"] = False
     app.config["RATELIMIT_ENABLED"] = False
+    # Rate-limit counters live in process memory; without a reset, earlier
+    # tests use up e.g. the register limit and later tests fail by order.
+    from extensions import limiter
+    limiter.reset()
     with app.app_context():
         db.drop_all()
         db.create_all()
@@ -130,3 +149,17 @@ def logged_in(client):
     with client.session_transaction() as s:
         s["user_id"], s["username"] = user.id, "alice"
     return client
+
+@pytest.fixture(autouse=True)
+def _reset_llm_quota_cooldown():
+    from services import llm
+
+    reset = getattr(llm, "reset_quota_cooldown", None)
+
+    if reset:
+        reset()
+
+    yield
+
+    if reset:
+        reset()

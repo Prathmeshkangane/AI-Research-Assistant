@@ -1,4 +1,3 @@
-
 import logging
 import os
 import threading
@@ -10,27 +9,18 @@ from config import Config
 
 log = logging.getLogger(__name__)
 
-MODEL_NAME = os.getenv(
-    "GEMINI_MODEL",
-    "gemini-2.5-flash"
-)
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+FALLBACK_MODEL_NAME = os.getenv("GEMINI_FALLBACK_MODEL", "")
 
-FALLBACK_MODEL_NAME = os.getenv(
-    "GEMINI_FALLBACK_MODEL",
-    ""
-)
+TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "30"))
+MAX_RETRIES = int(os.getenv("GEMINI_MAX_RETRIES", "2"))
+RETRY_BASE_DELAY = float(os.getenv("GEMINI_RETRY_BASE_DELAY", "0.5"))
 
-TIMEOUT_SECONDS = int(
-    os.getenv("GEMINI_TIMEOUT_SECONDS", "30")
-)
+# A model that hits quota is skipped for this long.
+QUOTA_COOLDOWN_SECONDS = int(os.getenv("GEMINI_QUOTA_COOLDOWN_SECONDS", "300"))
 
-MAX_RETRIES = int(
-    os.getenv("GEMINI_MAX_RETRIES", "2")
-)
-
-RETRY_BASE_DELAY = float(
-    os.getenv("GEMINI_RETRY_BASE_DELAY", "0.5")
-)
+# Output limit used when json_mode=True and no explicit limit is given.
+JSON_MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_JSON_MAX_OUTPUT_TOKENS", "8192"))
 
 CIRCUIT_FAILURE_THRESHOLD = 5
 CIRCUIT_RESET_SECONDS = 30
@@ -65,6 +55,10 @@ _circuit_lock = threading.Lock()
 _failure_count = 0
 _circuit_opened_at = None
 
+# Per-model quota cooldown state.
+_quota_lock = threading.Lock()
+_quota_until = {}
+
 
 def is_quota_error(exc):
     message = str(exc).lower()
@@ -78,6 +72,30 @@ def is_quota_error(exc):
             "resource_exhausted",
         )
     )
+
+
+def _in_quota_cooldown(model_name):
+    with _quota_lock:
+        until = _quota_until.get(model_name)
+
+        if until is None:
+            return False
+
+        if time.monotonic() >= until:
+            del _quota_until[model_name]
+            return False
+
+        return True
+
+
+def _mark_quota(model_name):
+    with _quota_lock:
+        _quota_until[model_name] = time.monotonic() + QUOTA_COOLDOWN_SECONDS
+
+def reset_quota_cooldown():
+    """Clear per-model quota cooldowns (used by tests)."""
+    with _quota_lock:
+        _quota_until.clear()
 
 
 def circuit_is_open():
@@ -125,25 +143,41 @@ def record_failure():
             )
 
 
-def _call_model(model, prompt, model_name):
+def _generation_config(json_mode, max_output_tokens):
+    kwargs = {}
+
+    if json_mode:
+        kwargs["response_mime_type"] = "application/json"
+
+    if max_output_tokens:
+        kwargs["max_output_tokens"] = int(max_output_tokens)
+    elif json_mode:
+        kwargs["max_output_tokens"] = JSON_MAX_OUTPUT_TOKENS
+
+    return genai.GenerationConfig(**kwargs) if kwargs else None
+
+
+def _call_model(model, prompt, model_name, json_mode=False, max_output_tokens=None):
     """Call one Gemini model with bounded retries."""
+
+    config = _generation_config(json_mode, max_output_tokens)
 
     for attempt in range(MAX_RETRIES + 1):
 
         try:
-            response = model.generate_content(
-                prompt,
-                request_options={
-                    "timeout": TIMEOUT_SECONDS
-                },
-            )
+            call_kwargs = {
+                "request_options": {"timeout": TIMEOUT_SECONDS},
+            }
+
+            if config is not None:
+                call_kwargs["generation_config"] = config
+
+            response = model.generate_content(prompt, **call_kwargs)
 
             result = getattr(response, "text", None)
 
             if not result or not result.strip():
-                raise ValueError(
-                    "Gemini returned an empty response"
-                )
+                raise ValueError("Gemini returned an empty response")
 
             return result.strip()
 
@@ -175,12 +209,18 @@ def _call_model(model, prompt, model_name):
             time.sleep(delay)
 
 
-def generate_text(prompt):
+def generate_text(prompt, json_mode=False, max_output_tokens=None):
     """
     Generate text using Gemini.
 
-    Returns either generated text or one of FAILURE_MESSAGES.
-    Existing services can continue using this function unchanged.
+    Tries the primary model, then the fallback model. A model that hit
+    quota is skipped for QUOTA_COOLDOWN_SECONDS so later calls do not
+    waste a round trip on it.
+
+    json_mode=True asks Gemini for a JSON-only reply (use it for any caller
+    that parses the reply as JSON). max_output_tokens overrides the limit.
+
+    Returns generated text or one of FAILURE_MESSAGES.
     """
 
     if circuit_is_open():
@@ -195,78 +235,64 @@ def generate_text(prompt):
 
         return LLM_UNAVAILABLE
 
-    try:
+    candidates = [(_primary_model, MODEL_NAME)]
 
-        result = _call_model(
-            _primary_model,
-            prompt,
-            MODEL_NAME,
-        )
+    if _fallback_model is not None and FALLBACK_MODEL_NAME != MODEL_NAME:
+        candidates.append((_fallback_model, FALLBACK_MODEL_NAME))
 
-        record_success()
+    quota_hits = 0
+    other_failures = 0
 
-        log.info(
-            "Gemini generation succeeded",
-            extra={
-                "stage": "llm",
-                "model": MODEL_NAME,
-            },
-        )
+    for model, name in candidates:
 
-        return result
+        if _in_quota_cooldown(name):
+            quota_hits += 1
+            continue
 
-    except Exception as primary_error:
+        try:
+            result = _call_model(
+                model,
+                prompt,
+                name,
+                json_mode=json_mode,
+                max_output_tokens=max_output_tokens,
+            )
 
-        if is_quota_error(primary_error):
-            return QUOTA_EXCEEDED
+            record_success()
 
-        log.exception(
-            "Primary Gemini model failed",
-            extra={
-                "stage": "llm",
-                "model": MODEL_NAME,
-            },
-        )
+            log.info(
+                "Gemini generation succeeded",
+                extra={
+                    "stage": "llm" if name == MODEL_NAME else "llm_fallback",
+                    "model": name,
+                },
+            )
 
-        # Try the configured fallback model if available.
-        if _fallback_model is not None:
+            return result
 
-            try:
+        except Exception as exc:
 
-                result = _call_model(
-                    _fallback_model,
-                    prompt,
-                    FALLBACK_MODEL_NAME,
-                )
+            if is_quota_error(exc):
+                _mark_quota(name)
+                quota_hits += 1
+                continue
 
-                record_success()
+            other_failures += 1
 
-                log.info(
-                    "Fallback Gemini model succeeded",
-                    extra={
-                        "stage": "llm_fallback",
-                        "model": FALLBACK_MODEL_NAME,
-                    },
-                )
+            log.exception(
+                "Gemini model failed",
+                extra={
+                    "stage": "llm",
+                    "model": name,
+                },
+            )
 
-                return result
-
-            except Exception as fallback_error:
-
-                if is_quota_error(fallback_error):
-                    log.warning(
-                        "Fallback Gemini quota exhausted"
-                    )
-
-                else:
-                    log.exception(
-                        "Fallback Gemini model failed",
-                        extra={
-                            "stage": "llm_fallback",
-                            "model": FALLBACK_MODEL_NAME,
-                        },
-                    )
-
+    # Every candidate failed or was skipped.
+    if other_failures:
         record_failure()
-
         return LLM_UNAVAILABLE
+
+    if quota_hits:
+        return QUOTA_EXCEEDED
+
+    return LLM_UNAVAILABLE

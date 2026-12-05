@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 
@@ -9,66 +8,84 @@
 
 <div class="page-head rise">
   <div class="eyebrow">History</div>
-  <h1>Your <em>questions</em></h1>
+  <h1>Your <em>activity</em></h1>
 </div>
 
-{% if chats %}
+{% if searches or qa_rows or chats %}
 <form action="/history/delete-all" method="POST"
-      onsubmit="return confirm('Delete all your chat history?')"
+      onsubmit="return confirm('Delete all your history (searches, paper questions and old chats)?')"
       style="margin-bottom:20px;text-align:right;">
-
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-  <button type="submit" class="btn btn-danger btn-sm">
-    Delete all history
-  </button>
+  <button type="submit" class="btn btn-danger btn-sm">Delete all history</button>
 </form>
 {% endif %}
 
+<div class="section-label">Searches</div>
 <div class="stack">
-  {% for chat in chats %}
-
-  <details class="qa rise"
-           style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
-
-    <summary>
-      <span class="q">{{ chat.question }}</span>
-
-      <span class="when">
-        {{ chat.created_at.strftime('%d %b %Y, %H:%M') if chat.created_at else '' }}
-      </span>
-    </summary>
-
-    <div class="md" data-md>{{ chat.answer }}</div>
-
-    <form action="/history/delete/{{ chat.id }}" method="POST"
-          style="margin-top:12px;"
-          onsubmit="return confirm('Delete this conversation?')">
-
+  {% for s in searches %}
+  <div class="card rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }};display:flex;justify-content:space-between;gap:14px;align-items:center">
+    <div>
+      <a href="/search?q={{ s.query_text|urlencode }}"><b style="font-weight:500">{{ s.query_text }}</b></a>
+      <div class="muted mono" style="font-size:12px;margin-top:4px">
+        {{ s.result_count }} result{{ '' if s.result_count == 1 else 's' }}
+        {% if s.rewritten %}· rewritten as “{{ s.used_query }}”{% endif %}
+        {% if s.low_confidence %}· low confidence{% endif %}
+        · {{ s.created_at.strftime('%d %b %Y, %H:%M') if s.created_at else '' }}
+      </div>
+    </div>
+    <form action="/history/search/delete/{{ s.id }}" method="POST">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-      <button type="submit" class="btn btn-danger btn-sm">
-        {{ icon("trash") }} Delete conversation
-      </button>
+      <button type="submit" class="btn btn-danger btn-sm" aria-label="Delete this search">{{ icon("trash") }}</button>
     </form>
-
-  </details>
-
-  {% else %}
-
-  <div class="empty">
-    {{ icon("clock") }}
-
-    <h3>No questions yet</h3>
-
-    <p>Questions you ask the assistant are saved here.</p>
-
-    <p style="margin-top:18px">
-      <a class="btn btn-primary" href="/ask">Ask a question</a>
-    </p>
   </div>
-
+  {% else %}
+  <div class="empty">{{ icon("search") }}<h3>No searches yet</h3>
+    <p><a class="btn btn-primary" href="/search">Find papers</a></p></div>
   {% endfor %}
 </div>
+
+<div class="section-label">Questions about papers</div>
+<div class="stack">
+  {% for row in qa_rows %}
+  <details class="qa rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+    <summary>
+      <span class="q">{{ row.question }}</span>
+      <span class="when">{{ row.created_at.strftime('%d %b %Y, %H:%M') if row.created_at else '' }}</span>
+    </summary>
+    <p class="muted" style="font-size:13.5px"><a href="/paper/{{ row.paper_id }}/ask">{{ row.paper_title }}</a>
+      · {{ 'answered' if row.status == 'answered' else ('not in the paper' if row.reason in ('not_in_paper', 'ungrounded') else 'no answer') }}</p>
+    {% if row.status == 'answered' %}<div class="md" data-md>{{ row.answer }}</div>{% else %}<p>{{ row.answer }}</p>{% endif %}
+    {% for c in row.citation_list %}<div class="muted" style="font-size:13px">{{ c.source }} · {{ c.label }}: “{{ c.quote }}”</div>{% endfor %}
+    <form action="/history/paper-qa/delete/{{ row.id }}" method="POST" style="margin-top:12px;"
+          onsubmit="return confirm('Delete this question?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger btn-sm">{{ icon("trash") }} Delete</button>
+    </form>
+  </details>
+  {% else %}
+  <div class="empty">{{ icon("clock") }}<h3>No paper questions yet</h3>
+    <p>Open a paper and choose “Ask about this paper”.</p></div>
+  {% endfor %}
+</div>
+
+{% if chats %}
+<div class="section-label">Earlier chats (read-only)</div>
+<div class="stack">
+  {% for chat in chats %}
+  <details class="qa rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+    <summary>
+      <span class="q">{{ chat.question }}</span>
+      <span class="when">{{ chat.created_at.strftime('%d %b %Y, %H:%M') if chat.created_at else '' }}</span>
+    </summary>
+    <div class="md" data-md>{{ chat.answer }}</div>
+    <form action="/history/delete/{{ chat.id }}" method="POST" style="margin-top:12px;"
+          onsubmit="return confirm('Delete this conversation?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger btn-sm">{{ icon("trash") }} Delete conversation</button>
+    </form>
+  </details>
+  {% endfor %}
+</div>
+{% endif %}
 
 {% endblock %}
