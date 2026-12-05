@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Ask about {{ paper.title }} — ResearchAI{% endblock %}
+{% block shell_class %}narrow{% endblock %}
+
+{% block content %}
+<a class="back" href="/paper/{{ paper.id }}">{{ icon("arrow-left") }}Back to paper</a>
+
+<div class="page-head rise">
+  <div class="eyebrow">Ask about this paper</div>
+  <h1>{{ paper.title }}</h1>
+  <p class="lede">Answers come only from this paper (its abstract and, once indexed, its full text) and cite where they were found.
+    If the paper does not contain the answer, you will be told instead of getting a guess.</p>
+</div>
+
+<form method="POST" class="rise" style="--i:1" data-loading="Reading the paper…">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="bigsearch">
+    {{ icon("sparkle") }}
+    <input type="text" name="question" value="{{ question }}" autofocus autocomplete="off" required maxlength="600"
+           placeholder="e.g. What dataset do the authors evaluate on?" aria-label="Question about this paper">
+    <button type="submit" class="btn btn-primary">Ask</button>
+  </div>
+</form>
+
+{% if result %}
+  {% for w in result.warnings %}
+  <div class="card answer notice rise" style="margin-top:18px">{{ w }}</div>
+  {% endfor %}
+
+  <div class="section-label">Answer</div>
+
+  {% if result.status == 'answered' %}
+  <div class="card answer rise">
+    <button type="button" class="btn btn-ghost btn-sm copy" data-copy="#answer-text">Copy</button>
+    <div id="answer-text" class="md" data-md>{{ result.answer }}</div>
+    <div class="muted mono" style="font-size:12px;margin-top:14px">
+      Based on {{ 'the full text' if result.mode == 'full_text' else 'the abstract only' }}
+    </div>
+  </div>
+
+  <div class="section-label">Where this comes from</div>
+  <div class="stack">
+    {% for c in result.citations %}
+    <div class="source rise" style="--i:{{ loop.index0 }}">
+      <div class="n">{{ c.source }}</div>
+      <div>
+        <b style="font-weight:500">{{ c.label }}</b>
+        <div class="muted" style="font-size:13.5px;margin-top:4px">“{{ c.quote }}”</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% elif result.status == 'abstained' %}
+  <div class="card answer notice rise">
+    <b>{{ 'Not in the paper' if result.reason in ('not_in_paper', 'ungrounded') else 'Question not accepted' }}</b>
+    <p style="margin-top:8px">{{ result.message }}</p>
+  </div>
+
+  {% else %}
+  <div class="card answer notice rise">{{ result.message }}</div>
+  {% endif %}
+{% endif %}
+
+{% if earlier %}
+<div class="section-label">Your earlier questions on this paper</div>
+<div class="stack">
+  {% for row in earlier %}
+  <details class="qa rise" style="--i:{{ loop.index0 if loop.index0 < 10 else 10 }}">
+    <summary>
+      <span class="q">{{ row.question }}</span>
+      <span class="when">{{ row.created_at.strftime('%d %b %Y, %H:%M') if row.created_at else '' }}</span>
+    </summary>
+    {% if row.status == 'answered' %}<div class="md" data-md>{{ row.answer }}</div>{% else %}<p class="muted">{{ row.answer }}</p>{% endif %}
+  </details>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

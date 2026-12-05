@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Compare papers — ResearchAI{% endblock %}
+{% block content %}
+<a class="back" href="/saved-papers">{{ icon("arrow-left") }}Back to library</a>
+<div class="page-head rise"><div class="eyebrow">Comparison</div><h1>Paper <em>comparison</em></h1></div>
+<div class="compare-grid">
+  {% for p in [paper1, paper2] %}
+  <a class="card hover rise" style="--i:{{ loop.index }}" href="/paper/{{ p.id }}">
+    <div class="mono muted" style="font-size:11.5px;margin-bottom:8px">Paper {{ loop.index }} · arXiv:{{ p.id }}</div>
+    <h3>{{ p.title }}</h3>
+  </a>
+  {% endfor %}
+</div>
+<div class="section-label">Analysis · based on abstracts only</div>
+<div class="card answer rise" style="--i:3"><button type="button" class="btn btn-ghost btn-sm copy" data-copy="#compare-text">Copy</button>
+  <div id="compare-text" class="md" data-md>{{ comparison }}</div></div>
+{% endblock %}

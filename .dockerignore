@@ -1,0 +1,13 @@
+.git
+.env
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+mlflow.db
+mlruns/
+mlartifacts/
+embeddings/
+embeddings_experiments/
+database/
+evaluation/results/*.jsonl

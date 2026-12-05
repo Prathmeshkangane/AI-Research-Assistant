@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Research agent — ResearchAI{% endblock %}
+{% block shell_class %}narrow{% endblock %}
+
+{% block content %}
+
+<div class="page-head rise">
+  <div class="eyebrow">Research agent</div>
+  <h1>Run a <em>multi-step</em> literature review.</h1>
+  <p class="lede">
+    The agent plans searches, retrieves papers, checks every claim against the abstracts,
+    finds research gaps, compares approaches and writes a cited report. It makes several AI calls, so it takes a minute.
+  </p>
+</div>
+
+<form method="POST" class="rise" style="--i:1" data-loading="Researching… this can take a minute">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="bigsearch">
+    {{ icon("sparkle") }}
+    <input type="text" name="question" value="{{ question }}" autofocus autocomplete="off" required
+      minlength="8" maxlength="600" placeholder="e.g. What are the open problems in over-smoothing for graph neural networks?"
+      aria-label="Research question">
+    <button type="submit" class="btn btn-primary">Research</button>
+  </div>
+
+  <div class="chips" style="align-items:center">
+    <span class="muted mono" style="font-size:12px">Optional filters</span>
+    <input type="number" name="year_min" min="1991" max="2100" placeholder="from year" class="chip" style="width:110px">
+    <input type="number" name="year_max" min="1991" max="2100" placeholder="to year" class="chip" style="width:110px">
+    <input type="text" name="category" placeholder="category e.g. cs.LG" class="chip" style="width:170px" maxlength="20">
+  </div>
+</form>
+
+{% if result %}
+
+{% if result.degraded %}
+<div class="card answer notice rise" style="margin-top:18px">
+  Some steps ran in a reduced mode ({{ result.errors|length }} problem{{ 's' if result.errors|length != 1 }}). The report is still based on the retrieved papers.
+</div>
+{% endif %}
+
+<div class="section-label">Report</div>
+
+<div class="card answer rise">
+  <button type="button" class="btn btn-ghost btn-sm copy" data-copy="#report-text">Copy</button>
+  <div id="report-text" class="md" data-md data-cite>{{ result.report }}</div>
+</div>
+
+{% if result.papers %}
+<div class="section-label">Sources · {{ result.papers|length }} papers</div>
+<div class="stack">
+  {% for p in result.papers %}
+  <div class="source rise" id="src-{{ p.n }}" style="--i: {{ loop.index0 }};">
+    <div class="n">{{ p.n }}</div>
+    <div>
+      <a href="/paper/{{ p.id }}">{{ p.title }}</a>
+      <div class="mono muted" style="font-size:11.5px;margin-top:3px">arXiv:{{ p.id }} · {{ p.categories }}{% if p.year %} · {{ p.year }}{% endif %}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if result.gaps %}
+<div class="section-label">Research gaps</div>
+<div class="stack">
+  {% for g in result.gaps %}
+  <div class="card">
+    <b>{{ g.gap }}</b>
+    <div class="muted" style="margin-top:6px">Evidence: {% for n in g.evidence %}<a href="#src-{{ n }}">[{{ n }}]</a> {% endfor %}</div>
+    {% if g.direction %}<div style="margin-top:6px">Next step: {{ g.direction }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if result.comparison and result.comparison.rows %}
+<div class="section-label">Comparison</div>
+<div class="card" style="overflow-x:auto">
+  {% if result.comparison.summary %}<p>{{ result.comparison.summary }}</p>{% endif %}
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+    <tr class="muted"><th align="left">Paper</th><th align="left">Approach</th><th align="left">Strength</th><th align="left">Weakness</th></tr>
+    {% for r in result.comparison.rows %}
+    <tr style="border-top:1px solid var(--line)">
+      <td style="padding:8px 8px 8px 0"><a href="#src-{{ r.n }}">[{{ r.n }}]</a></td>
+      <td>{{ r.approach }}</td><td>{{ r.strength }}</td><td>{{ r.weakness }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="section-label">How this was produced</div>
+<div class="card mono muted" style="font-size:12px">
+  {% for t in result.trace %}
+  {{ t.node }} · {{ t.status }} · {{ t.ms }} ms<br>
+  {% endfor %}
+  total {{ result.total_ms }} ms
+  {% if result.verification and result.verification.checked %}
+  <br>claims verified against abstracts: {{ result.verification.supported }} / {{ result.verification.checked }}
+  {% endif %}
+  {% if result.citation_check and result.citation_check.invalid_removed %}
+  <br>invalid citations removed: {{ result.citation_check.invalid_removed }}
+  {% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

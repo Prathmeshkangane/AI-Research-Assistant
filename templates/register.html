@@ -1,0 +1,70 @@
+{% extends "auth_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Create account — ResearchAI{% endblock %}
+
+{% block content %}
+<div class="auth" style="grid-template-columns:minmax(0,480px);justify-content:center">
+
+  <section class="card auth-card rise">
+
+    <a class="brand auth-brand" href="/" style="justify-content:center">
+      <span class="brand-mark">r</span>
+      <span class="wordmark">Research<b>AI</b></span>
+    </a>
+
+    <h2 style="text-align:center">Create your account</h2>
+
+    <p class="sub" style="text-align:center">
+      Save papers, keep your question history and compare papers.
+    </p>
+
+    <form action="/register" method="POST">
+
+      <!-- CSRF Protection -->
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <!-- Username -->
+      <div class="field">
+        <label for="username">Username</label>
+
+        <input class="input" type="text" id="username" name="username" placeholder="e.g. ada_lovelace"
+          autocomplete="username" maxlength="100" required autofocus>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email address</label>
+
+        <input class="input" type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email"
+          maxlength="120" required>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Password</label>
+
+        <input class="input" type="password" id="password" name="password" placeholder="At least 8 characters"
+          minlength="8" autocomplete="new-password" required>
+
+        <p class="hint">Minimum 8 characters.</p>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary" style="width:100%">
+
+        Create account {{ icon("arrow-right") }}
+
+      </button>
+
+    </form>
+
+    <p class="auth-foot">
+      Already have an account?
+      <a href="/login">Sign in</a>
+    </p>
+
+  </section>
+
+</div>
+{% endblock %}

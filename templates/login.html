@@ -1,0 +1,82 @@
+{% extends "auth_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Sign in — ResearchAI{% endblock %}
+{% block shell_class %}{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <section class="auth-left rise">
+    <a class="brand auth-brand" href="/">
+      <span class="brand-mark">r</span>
+      <span class="wordmark">Research<b>AI</b></span>
+    </a>
+
+    <div class="eyebrow">Research assistant</div>
+
+    <h1>Search arXiv by <em>meaning</em>, not just keywords.</h1>
+
+    <p class="lede">
+      Semantic search, cited answers and paper comparison over a 35,000-paper arXiv collection.
+    </p>
+
+    <div class="points">
+      <div class="point">
+        <div class="ico">{{ icon("search") }}</div>
+        <div>
+          <b>Semantic search</b>
+          <span>Dense embeddings and a FAISS index find papers that match the idea.</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="ico">{{ icon("sparkle") }}</div>
+        <div>
+          <b>Answers with citations</b>
+          <span>Retrieval-augmented answers that point back to the papers they use.</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="ico">{{ icon("bookmark") }}</div>
+        <div>
+          <b>Library and comparison</b>
+          <span>Save papers, summarise them, and compare two side by side.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card auth-card rise" style="--i:2">
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to your library and history.</p>
+
+    <form action="/login" method="POST">
+
+      <!-- CSRF protection -->
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input class="input" type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email"
+          required autofocus>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" name="password" placeholder="Your password"
+          autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%">
+        Sign in {{ icon("arrow-right") }}
+      </button>
+
+    </form>
+
+    <p class="auth-foot">
+      New here? <a href="/register">Create an account</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

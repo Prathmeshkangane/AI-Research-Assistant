@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Dashboard — ResearchAI{% endblock %}
+{% block content %}
+<div class="page-head rise">
+  <div class="eyebrow">Dashboard</div>
+  <h1>Good to see you, <em>{{ username }}</em>.</h1>
+  <p class="lede">Search the collection by meaning, ask a question and get an answer with sources, or pick up where you left off.</p>
+</div>
+
+<div class="stats">
+  <div class="card stat rise" style="--i:1"><div class="stat-num">{{ "{:,}".format(paper_count) }}</div><div class="stat-label">Papers indexed</div></div>
+  <div class="card stat rise" style="--i:2"><div class="stat-num">{{ saved_count }}</div><div class="stat-label">Papers in your library</div></div>
+  <div class="card stat rise" style="--i:3"><div class="stat-num">RAG</div><div class="stat-label">Answers cite their sources</div></div>
+</div>
+
+<div class="section-label">What would you like to do?</div>
+<div class="actions">
+  <a class="card hover action rise" style="--i:4" href="/search"><div class="ico">{{ icon("search") }}</div><div><h3>Search papers</h3><p>Describe a topic or idea in your own words.</p></div><span class="go">{{ icon("arrow-right") }}</span></a>
+  <a class="card hover action rise" style="--i:5" href="/search"><div class="ico">{{ icon("sparkle") }}</div><div><h3>Ask about a paper</h3><p>Open any result and ask questions answered from that paper, with citations.</p></div><span class="go">{{ icon("arrow-right") }}</span></a>
+  <a class="card hover action rise" style="--i:6" href="/saved-papers"><div class="ico">{{ icon("bookmark") }}</div><div><h3>Library</h3><p>Review saved papers and compare two of them.</p></div><span class="go">{{ icon("arrow-right") }}</span></a>
+  <a class="card hover action rise" style="--i:7" href="/history"><div class="ico">{{ icon("clock") }}</div><div><h3>History</h3><p>Revisit your searches and paper questions.</p></div><span class="go">{{ icon("arrow-right") }}</span></a>
+</div>
+{% endblock %}

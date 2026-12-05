@@ -1,0 +1,68 @@
+
+# Python virtual environments
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and certificates
+ca.pem
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local databases
+database/
+*.db
+*.sqlite3
+
+# Large datasets and generated embeddings
+datasets/
+embeddings/*.npy
+embeddings/*.index
+embeddings/*.pkl
+
+# Temporary files and backups
+cleanup_backup/
+*.log
+*.tmp
+
+# Git
+.git/
+embeddings/fulltext.index
+embeddings/fulltext.index.tmp
+
+# Qdrant local/embedded storage and Docker volume data
+embeddings/qdrant_local/
+qdrant_storage/
+
+# MLflow, experiments and embedding work files
+mlflow.db
+mlruns/
+mlartifacts/
+embeddings_experiments/
+embeddings/_pending/
+embeddings/backup-*/
+
+# embeddings, local indexes, and eval caches
+embeddings/
+embeddings_experiments/
+.deepeval/
+*.index
+*.npy
+*.pkl

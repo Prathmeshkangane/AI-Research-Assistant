@@ -1,0 +1,171 @@
+{
+  "overall": {
+    "n": 141,
+    "semantic": {
+      "Recall@1": 0.603,
+      "Precision@1": 85.0,
+      "Recall@3": 0.752,
+      "Precision@3": 35.333,
+      "Recall@5": 0.794,
+      "Precision@5": 22.4,
+      "Recall@10": 0.858,
+      "Precision@10": 12.1,
+      "MRR@10": 0.691
+    },
+    "bm25_baseline": {
+      "Recall@1": 0.539,
+      "Precision@1": 76.0,
+      "Recall@3": 0.674,
+      "Precision@3": 31.667,
+      "Recall@5": 0.716,
+      "Precision@5": 20.2,
+      "Recall@10": 0.759,
+      "Precision@10": 10.7,
+      "MRR@10": 0.615
+    },
+    "hybrid_rrf": {
+      "Recall@1": 0.553,
+      "Precision@1": 78.0,
+      "Recall@3": 0.752,
+      "Precision@3": 35.333,
+      "Recall@5": 0.773,
+      "Precision@5": 21.8,
+      "Recall@10": 0.879,
+      "Precision@10": 12.4,
+      "MRR@10": 0.66
+    }
+  },
+  "by_query_style": {
+    "keyword": {
+      "n": 60,
+      "semantic": {
+        "Recall@1": 0.867,
+        "Precision@1": 52.0,
+        "Recall@3": 0.933,
+        "Precision@3": 18.667,
+        "Recall@5": 0.933,
+        "Precision@5": 11.2,
+        "Recall@10": 0.967,
+        "Precision@10": 5.8,
+        "MRR@10": 0.901
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.733,
+        "Precision@1": 44.0,
+        "Recall@3": 0.867,
+        "Precision@3": 17.333,
+        "Recall@5": 0.933,
+        "Precision@5": 11.2,
+        "Recall@10": 0.95,
+        "Precision@10": 5.7,
+        "MRR@10": 0.811
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.767,
+        "Precision@1": 46.0,
+        "Recall@3": 0.933,
+        "Precision@3": 18.667,
+        "Recall@5": 0.95,
+        "Precision@5": 11.4,
+        "Recall@10": 0.983,
+        "Precision@10": 5.9,
+        "MRR@10": 0.853
+      }
+    },
+    "legacy": {
+      "n": 21,
+      "semantic": {
+        "Recall@1": 0.857,
+        "Precision@1": 18.0,
+        "Recall@3": 0.905,
+        "Precision@3": 6.333,
+        "Recall@5": 0.952,
+        "Precision@5": 4.0,
+        "Recall@10": 0.952,
+        "Precision@10": 2.0,
+        "MRR@10": 0.893
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.81,
+        "Precision@1": 17.0,
+        "Recall@3": 0.952,
+        "Precision@3": 6.667,
+        "Recall@5": 1.0,
+        "Precision@5": 4.2,
+        "Recall@10": 1.0,
+        "Precision@10": 2.1,
+        "MRR@10": 0.885
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.905,
+        "Precision@1": 19.0,
+        "Recall@3": 0.952,
+        "Precision@3": 6.667,
+        "Recall@5": 1.0,
+        "Precision@5": 4.2,
+        "Recall@10": 1.0,
+        "Precision@10": 2.1,
+        "MRR@10": 0.933
+      }
+    },
+    "paraphrase": {
+      "n": 60,
+      "semantic": {
+        "Recall@1": 0.25,
+        "Precision@1": 15.0,
+        "Recall@3": 0.517,
+        "Precision@3": 10.333,
+        "Recall@5": 0.6,
+        "Precision@5": 7.2,
+        "Recall@10": 0.717,
+        "Precision@10": 4.3,
+        "MRR@10": 0.409
+      },
+      "bm25_baseline": {
+        "Recall@1": 0.25,
+        "Precision@1": 15.0,
+        "Recall@3": 0.383,
+        "Precision@3": 7.667,
+        "Recall@5": 0.4,
+        "Precision@5": 4.8,
+        "Recall@10": 0.483,
+        "Precision@10": 2.9,
+        "MRR@10": 0.325
+      },
+      "hybrid_rrf": {
+        "Recall@1": 0.217,
+        "Precision@1": 13.0,
+        "Recall@3": 0.5,
+        "Precision@3": 10.0,
+        "Recall@5": 0.517,
+        "Precision@5": 6.2,
+        "Recall@10": 0.733,
+        "Precision@10": 4.4,
+        "MRR@10": 0.372
+      }
+    }
+  },
+  "end_to_end_latency_ms": {
+    "p50": 33.9,
+    "p95": 113.0
+  },
+  "latency_breakdown": {
+    "query_encode_ms": {
+      "p50": 103.72,
+      "p95": 147.32
+    },
+    "faiss_search_ms": {
+      "p50": 3.39,
+      "p95": 6.37
+    },
+    "db_fetch_ms": {
+      "p50": 7.88,
+      "p95": 11.87
+    }
+  },
+  "hybrid_weights": {
+    "semantic": 1.0,
+    "bm25": 1.0
+  },
+  "note": "141 synthetic queries; model BAAI/bge-small-en-v1.5; device cuda:0 (set CUDA_VISIBLE_DEVICES=-1 for CPU latency)"
+}

@@ -1,0 +1,880 @@
+{
+  "name": "qdrant-exact",
+  "params": {
+    "eval_set": "evaluation\\eval_set.json",
+    "eval_set_sha256": "b455feb1880d0cb6",
+    "n_queries": 141,
+    "corpus_size": 35000,
+    "device": "cuda",
+    "depth": 50,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_dim": 384,
+    "strategy": "dense",
+    "qdrant_points": 35000,
+    "faiss_index": "IndexFlatL2",
+    "backend": "qdrant"
+  },
+  "metrics": {
+    "Recall@1": 0.582,
+    "Precision@1": 0.582,
+    "Recall@3": 0.745,
+    "Precision@3": 0.248,
+    "Recall@5": 0.759,
+    "Precision@5": 0.152,
+    "Recall@10": 0.837,
+    "Precision@10": 0.084,
+    "MRR@10": 0.672,
+    "NDCG@10": 0.711,
+    "latency_ms.p50": 27.541,
+    "latency_ms.p95": 36.739,
+    "latency_ms.mean": 26.044
+  },
+  "per_query": [
+    {
+      "query": "How does present experimental uncertainty constrain electroweak effective field theory parameters?",
+      "style": "legacy",
+      "gold": "0705.2277",
+      "rank": 1
+    },
+    {
+      "query": "What is the asymptotic behavior of unbounded solutions to biharmonic equations with exponential terms?",
+      "style": "legacy",
+      "gold": "0706.0615",
+      "rank": 1
+    },
+    {
+      "query": "What is the role of perturbed strategies in quantum game theory?",
+      "style": "legacy",
+      "gold": "0705.1083",
+      "rank": 10
+    },
+    {
+      "query": "How does QGP viscosity relate to elliptic flow measurements at RHIC?",
+      "style": "legacy",
+      "gold": "0704.3553",
+      "rank": 1
+    },
+    {
+      "query": "Which string theory models, with dilaton, yield stable dark energy solutions from curvature corrections?",
+      "style": "legacy",
+      "gold": "0705.1211",
+      "rank": 1
+    },
+    {
+      "query": "What methods exist for high-capacity storage of quantum light's entangled features for networks?",
+      "style": "legacy",
+      "gold": "0704.1737",
+      "rank": 2
+    },
+    {
+      "query": "What are the properties of BSA-polymer complexes for gastrointestinal delivery?",
+      "style": "legacy",
+      "gold": "0705.3707",
+      "rank": 1
+    },
+    {
+      "query": "How to characterize spectra of convolution operators on groups using commutator methods?",
+      "style": "legacy",
+      "gold": "0704.1102",
+      "rank": 1
+    },
+    {
+      "query": "Does a resource trade-off exist between data and auxiliary qubits for MBQC?",
+      "style": "legacy",
+      "gold": "0704.0202",
+      "rank": 1
+    },
+    {
+      "query": "How is Supernova 1987A's X-ray emission changing due to shock interaction?",
+      "style": "legacy",
+      "gold": "0704.0209",
+      "rank": 1
+    },
+    {
+      "query": "What is recent research on variable stars, stellar populations, or origin of NGC 2419?",
+      "style": "legacy",
+      "gold": "0705.0966",
+      "rank": 1
+    },
+    {
+      "query": "How does Lorentz symmetry violation lead to massless gauge fields?",
+      "style": "legacy",
+      "gold": "0704.0553",
+      "rank": 1
+    },
+    {
+      "query": "How do curve moduli automorphisms connect to fundamental groups in p-adic anabelian geometry?",
+      "style": "legacy",
+      "gold": "0706.0859",
+      "rank": 1
+    },
+    {
+      "query": "How do turbulence and random growth affect plankton community spatial patterns?",
+      "style": "legacy",
+      "gold": "0705.3195",
+      "rank": 1
+    },
+    {
+      "query": "How do boundary conditions' renormalization group flow impact vacuum energy and stability in quantum field theory?",
+      "style": "legacy",
+      "gold": "0704.1084",
+      "rank": 1
+    },
+    {
+      "query": "How is the Landau pole screened nonperturbatively in high temperature Yang-Mills theory?",
+      "style": "legacy",
+      "gold": "0704.2526",
+      "rank": 1
+    },
+    {
+      "query": "How do outflows create maser emission in proto-planetary nebulae?",
+      "style": "legacy",
+      "gold": "0706.0836",
+      "rank": 11
+    },
+    {
+      "query": "What are the late time behaviors of phantom cosmology in LQC and braneworld models?",
+      "style": "legacy",
+      "gold": "0704.3606",
+      "rank": 1
+    },
+    {
+      "query": "How are Lie group integrators used for rigid body stochastic simulations?",
+      "style": "legacy",
+      "gold": "0704.0022",
+      "rank": 1
+    },
+    {
+      "query": "How do Gauss-Bonnet higher-dimensional models and bulk matter explain cosmic acceleration?",
+      "style": "legacy",
+      "gold": "0704.0666",
+      "rank": 1
+    },
+    {
+      "query": "How do fluid rheological properties influence EHL film thickness and traction?",
+      "style": "legacy",
+      "gold": "0704.1798",
+      "rank": 1
+    },
+    {
+      "query": "ANN vs SVM water forecasting",
+      "style": "keyword",
+      "gold": "0705.0969",
+      "rank": 1
+    },
+    {
+      "query": "Which machine learning approach works better for predicting municipal fluid consumption rates?",
+      "style": "paraphrase",
+      "gold": "0705.0969",
+      "rank": 1
+    },
+    {
+      "query": "bent crystal radiation shield",
+      "style": "keyword",
+      "gold": "0705.1202",
+      "rank": 1
+    },
+    {
+      "query": "How can lattice structures protect vehicles in space from high energy cosmic particle impacts?",
+      "style": "paraphrase",
+      "gold": "0705.1202",
+      "rank": 1
+    },
+    {
+      "query": "graphene landau levels conductivity",
+      "style": "keyword",
+      "gold": "0705.3783",
+      "rank": 1
+    },
+    {
+      "query": "What happens to the optical absorption peaks in carbon honeycomb sheets under strong magnetic fields?",
+      "style": "paraphrase",
+      "gold": "0705.3783",
+      "rank": 2
+    },
+    {
+      "query": "SU2 monopoles spectral curves",
+      "style": "keyword",
+      "gold": "0704.3939",
+      "rank": 1
+    },
+    {
+      "query": "How can number theory and specific mathematical identities help solve constraints for charge three gauge solutions?",
+      "style": "paraphrase",
+      "gold": "0704.3939",
+      "rank": 1
+    },
+    {
+      "query": "hyperbolic groups weak amenability",
+      "style": "keyword",
+      "gold": "0704.1635",
+      "rank": 1
+    },
+    {
+      "query": "Do negatively curved geometric spaces satisfy certain approximation properties regarding Schur multipliers?",
+      "style": "paraphrase",
+      "gold": "0704.1635",
+      "rank": 9
+    },
+    {
+      "query": "completely monotonic functions Dagum",
+      "style": "keyword",
+      "gold": "0705.0456",
+      "rank": 1
+    },
+    {
+      "query": "For what parameter ranges does this specific two-parameter function generate valid isotropic spatial correlation structures?",
+      "style": "paraphrase",
+      "gold": "0705.0456",
+      "rank": 2
+    },
+    {
+      "query": "Waldhausen algebraic K-theory nil-terms",
+      "style": "keyword",
+      "gold": "0705.0930",
+      "rank": 1
+    },
+    {
+      "query": "How do we compute the reduced algebraic invariants for categories featuring homotopically trivial self-maps?",
+      "style": "paraphrase",
+      "gold": "0705.0930",
+      "rank": 22
+    },
+    {
+      "query": "planets in binary stars",
+      "style": "keyword",
+      "gold": "0705.3173",
+      "rank": 10
+    },
+    {
+      "query": "How frequently do exoplanets orbit stars that belong to close stellar pairs?",
+      "style": "paraphrase",
+      "gold": "0705.3173",
+      "rank": 7
+    },
+    {
+      "query": "fuzzy logic transformer bushing diagnosis",
+      "style": "keyword",
+      "gold": "0705.2305",
+      "rank": 1
+    },
+    {
+      "query": "Can soft computing models successfully evaluate insulation health using dissolved oil testing standards?",
+      "style": "paraphrase",
+      "gold": "0705.2305",
+      "rank": 45
+    },
+    {
+      "query": "quantum Knizhnik-Zamolodchikov equations XXZ chain",
+      "style": "keyword",
+      "gold": "0704.3542",
+      "rank": 1
+    },
+    {
+      "query": "What integral expressions represent the ground state eigenvectors for specific six-vertex lattice models?",
+      "style": "paraphrase",
+      "gold": "0704.3542",
+      "rank": 2
+    },
+    {
+      "query": "translationally invariant lattice ground states",
+      "style": "keyword",
+      "gold": "0704.3432",
+      "rank": 1
+    },
+    {
+      "query": "Can a uniform one-dimensional array of identical particles perform universal computations?",
+      "style": "paraphrase",
+      "gold": "0704.3432",
+      "rank": null
+    },
+    {
+      "query": "string theory cosmology wave function",
+      "style": "keyword",
+      "gold": "0704.1996",
+      "rank": 1
+    },
+    {
+      "query": "How do we calculate probability amplitudes for evolving cosmological geometries in string theory?",
+      "style": "paraphrase",
+      "gold": "0704.1996",
+      "rank": 21
+    },
+    {
+      "query": "photon correlation spectroscopy liquid sulphur",
+      "style": "keyword",
+      "gold": "0706.0170",
+      "rank": 1
+    },
+    {
+      "query": "Why does melted sulfur experience such massive viscosity shifts near specific thermal points?",
+      "style": "paraphrase",
+      "gold": "0706.0170",
+      "rank": 1
+    },
+    {
+      "query": "minimal tau approximation dynamo theory",
+      "style": "keyword",
+      "gold": "0705.3508",
+      "rank": 1
+    },
+    {
+      "query": "How does magnetic feedback alter turbulence relaxation times in fluid dynamo models?",
+      "style": "paraphrase",
+      "gold": "0705.3508",
+      "rank": 2
+    },
+    {
+      "query": "Kennicutt Schmidt law magnetic regulation",
+      "style": "keyword",
+      "gold": "0705.0634",
+      "rank": null
+    },
+    {
+      "query": "What magnetic mechanisms control birth rates and spatial patterns of massive star clusters?",
+      "style": "paraphrase",
+      "gold": "0705.0634",
+      "rank": 28
+    },
+    {
+      "query": "kinetostatic performance index serial manipulators",
+      "style": "keyword",
+      "gold": "0705.1150",
+      "rank": 1
+    },
+    {
+      "query": "How can we measure and optimize the motion capabilities of robotic arms using Jacobian matrices?",
+      "style": "paraphrase",
+      "gold": "0705.1150",
+      "rank": 1
+    },
+    {
+      "query": "GiBUU transport model heavy ion collisions",
+      "style": "keyword",
+      "gold": "0704.1785",
+      "rank": 1
+    },
+    {
+      "query": "What happens during high-energy atomic nuclei impacts according to updated microscopic simulations?",
+      "style": "paraphrase",
+      "gold": "0704.1785",
+      "rank": null
+    },
+    {
+      "query": "land cover prediction spatial modeling",
+      "style": "keyword",
+      "gold": "0705.0304",
+      "rank": 1
+    },
+    {
+      "query": "How accurately do neural networks and geographic information systems forecast vegetation changes in rugged terrain?",
+      "style": "paraphrase",
+      "gold": "0705.0304",
+      "rank": 2
+    },
+    {
+      "query": "solar chromosphere millimeter observations ALMA",
+      "style": "keyword",
+      "gold": "0704.0023",
+      "rank": 1
+    },
+    {
+      "query": "Can radio telescope frequencies reveal the thermal fluctuations and structural behavior of our star's outer atmospheric layer?",
+      "style": "paraphrase",
+      "gold": "0704.0023",
+      "rank": 3
+    },
+    {
+      "query": "Delta Sobolev orthogonal polynomials Meixner",
+      "style": "keyword",
+      "gold": "0706.0551",
+      "rank": 1
+    },
+    {
+      "query": "What function generates specific sequences of discrete polynomials tied to Pascal probability distributions?",
+      "style": "paraphrase",
+      "gold": "0706.0551",
+      "rank": 1
+    },
+    {
+      "query": "geometric quantum mechanics hilbert manifold",
+      "style": "keyword",
+      "gold": "0704.3306",
+      "rank": 1
+    },
+    {
+      "query": "How can quantum mechanics be reformulated using differential geometry and functional equations on manifolds?",
+      "style": "paraphrase",
+      "gold": "0704.3306",
+      "rank": 1
+    },
+    {
+      "query": "game semantics lambda mu calculus",
+      "style": "keyword",
+      "gold": "0705.4226",
+      "rank": 2
+    },
+    {
+      "query": "Can interactive game models help determine type equivalences in classical polymorphic programming languages?",
+      "style": "paraphrase",
+      "gold": "0705.4226",
+      "rank": 2
+    },
+    {
+      "query": "fokker planck motor protein concentration",
+      "style": "keyword",
+      "gold": "0705.2878",
+      "rank": 1
+    },
+    {
+      "query": "What mathematical mechanisms explain how molecular motors aggregate via asymmetric potential drift diffusion models?",
+      "style": "paraphrase",
+      "gold": "0705.2878",
+      "rank": 1
+    },
+    {
+      "query": "ultrafast dynamics thallium cuprate superconductor",
+      "style": "keyword",
+      "gold": "0705.1724",
+      "rank": 1
+    },
+    {
+      "query": "How do laser pulses reveal competing energy gaps during relaxation in high temperature superconductors?",
+      "style": "paraphrase",
+      "gold": "0705.1724",
+      "rank": 1
+    },
+    {
+      "query": "isometric immersion compact riemannian manifold",
+      "style": "keyword",
+      "gold": "0704.1807",
+      "rank": 1
+    },
+    {
+      "query": "What symmetry properties characterize hypersurfaces embedded squarely within Euclidean space?",
+      "style": "paraphrase",
+      "gold": "0704.1807",
+      "rank": 2
+    },
+    {
+      "query": "sequential games partial orders",
+      "style": "keyword",
+      "gold": "0705.3316",
+      "rank": 1
+    },
+    {
+      "query": "How can we define backward induction when player valuations follow arbitrary binary relations instead of numbers?",
+      "style": "paraphrase",
+      "gold": "0705.3316",
+      "rank": 2
+    },
+    {
+      "query": "Dirac operators selfadjoint extensions",
+      "style": "keyword",
+      "gold": "0706.1291",
+      "rank": 1
+    },
+    {
+      "query": "What mathematical techniques guarantee valid boundary conditions for relativistic quantum Hamiltonians with critical electrostatic potentials?",
+      "style": "paraphrase",
+      "gold": "0706.1291",
+      "rank": 30
+    },
+    {
+      "query": "baby universe creation energy",
+      "style": "keyword",
+      "gold": "0706.1233",
+      "rank": 1
+    },
+    {
+      "query": "Can topological spacetime branches detach spontaneously from flat backgrounds using negligible initial matter and field configurations?",
+      "style": "paraphrase",
+      "gold": "0706.1233",
+      "rank": 17
+    },
+    {
+      "query": "magnetic flux tube stability",
+      "style": "keyword",
+      "gold": "0704.3685",
+      "rank": 1
+    },
+    {
+      "query": "Under what conditions do longitudinal currents trigger perturbations along stellar plasma conduits?",
+      "style": "paraphrase",
+      "gold": "0704.3685",
+      "rank": 1
+    },
+    {
+      "query": "carbon nanotube forest growth",
+      "style": "keyword",
+      "gold": "0704.0915",
+      "rank": 2
+    },
+    {
+      "query": "Which metallic substrate combinations accelerate the rapid synthesis of vertical cylindrical carbon lattices?",
+      "style": "paraphrase",
+      "gold": "0704.0915",
+      "rank": 2
+    },
+    {
+      "query": "direct photon fragmentation heavy ion",
+      "style": "keyword",
+      "gold": "0705.0526",
+      "rank": 1
+    },
+    {
+      "query": "How can hadron-photon correlations isolate specific radiation components in nuclear collisions?",
+      "style": "paraphrase",
+      "gold": "0705.0526",
+      "rank": 4
+    },
+    {
+      "query": "metal poor galaxies oxygen abundance",
+      "style": "keyword",
+      "gold": "0704.3842",
+      "rank": 1
+    },
+    {
+      "query": "What are the chemical compositions of extremely deficient star-forming systems found in sky surveys?",
+      "style": "paraphrase",
+      "gold": "0704.3842",
+      "rank": 20
+    },
+    {
+      "query": "high temperature superconductor current voltage heating",
+      "style": "keyword",
+      "gold": "0705.0594",
+      "rank": 8
+    },
+    {
+      "query": "Does thermal dissipation explain the anomalous electrical characteristics observed in layered superconductors?",
+      "style": "paraphrase",
+      "gold": "0705.0594",
+      "rank": 9
+    },
+    {
+      "query": "overdamped particles random potential dynamics",
+      "style": "keyword",
+      "gold": "0704.3692",
+      "rank": 1
+    },
+    {
+      "query": "How does spatial disorder influence the temporal evolution of particle position probability distributions?",
+      "style": "paraphrase",
+      "gold": "0704.3692",
+      "rank": 2
+    },
+    {
+      "query": "noncommutative tori elliptic curves representations",
+      "style": "keyword",
+      "gold": "0705.1076",
+      "rank": 1
+    },
+    {
+      "query": "What algebraic structures connect deformation spaces with vector bundles and Tannakian categories?",
+      "style": "paraphrase",
+      "gold": "0705.1076",
+      "rank": null
+    },
+    {
+      "query": "elasticity of bead packings",
+      "style": "keyword",
+      "gold": "0705.3198",
+      "rank": 1
+    },
+    {
+      "query": "How do contact networks and confining pressure affect the mechanical stiffness of simulated sphere aggregates?",
+      "style": "paraphrase",
+      "gold": "0705.3198",
+      "rank": 3
+    },
+    {
+      "query": "GLAST and EXIST synergy",
+      "style": "keyword",
+      "gold": "0705.4492",
+      "rank": 1
+    },
+    {
+      "query": "What new insights into active galactic nuclei and background radiation emerge from combining space telescope observations?",
+      "style": "paraphrase",
+      "gold": "0705.4492",
+      "rank": 14
+    },
+    {
+      "query": "stable clustering in MANETs",
+      "style": "keyword",
+      "gold": "0706.1080",
+      "rank": 1
+    },
+    {
+      "query": "How can we reduce unnecessary leader updates in dynamic wireless node networks experiencing constant movement?",
+      "style": "paraphrase",
+      "gold": "0706.1080",
+      "rank": 7
+    },
+    {
+      "query": "Fokker-Planck plasma transport",
+      "style": "keyword",
+      "gold": "0705.3737",
+      "rank": 1
+    },
+    {
+      "query": "Why do random dynamical systems exhibit anomalous diffusion and particle propagation characteristics in magnetic confinement devices?",
+      "style": "paraphrase",
+      "gold": "0705.3737",
+      "rank": 2
+    },
+    {
+      "query": "blue stragglers NGC 1904",
+      "style": "keyword",
+      "gold": "0704.1393",
+      "rank": 1
+    },
+    {
+      "query": "What do ultraviolet and optical stellar surveys reveal about the spatial arrangement of peculiar evolved stars inside globular clusters?",
+      "style": "paraphrase",
+      "gold": "0704.1393",
+      "rank": 32
+    },
+    {
+      "query": "GOY shell model exact solutions",
+      "style": "keyword",
+      "gold": "0705.3123",
+      "rank": 1
+    },
+    {
+      "query": "How can we find exact mathematical formulas for fluid turbulence models without external forces?",
+      "style": "paraphrase",
+      "gold": "0705.3123",
+      "rank": 7
+    },
+    {
+      "query": "cosmological singularities dynamical systems",
+      "style": "keyword",
+      "gold": "0706.0463",
+      "rank": 1
+    },
+    {
+      "query": "What mathematical tools help analyze the chaotic behavior of the universe near the beginning of time?",
+      "style": "paraphrase",
+      "gold": "0706.0463",
+      "rank": 29
+    },
+    {
+      "query": "eight dimensional quantum gravity",
+      "style": "keyword",
+      "gold": "0704.2769",
+      "rank": 1
+    },
+    {
+      "query": "How can we formulate a non-perturbative theory of spacetime geometry in higher dimensions?",
+      "style": "paraphrase",
+      "gold": "0704.2769",
+      "rank": null
+    },
+    {
+      "query": "strain hardening polymer glasses",
+      "style": "keyword",
+      "gold": "0705.4301",
+      "rank": 1
+    },
+    {
+      "query": "Why do amorphous solid plastics become tougher and more resistant to deformation when stretched?",
+      "style": "paraphrase",
+      "gold": "0705.4301",
+      "rank": 2
+    },
+    {
+      "query": "stochastic approximation semimartingale convergence",
+      "style": "keyword",
+      "gold": "0705.1794",
+      "rank": 1
+    },
+    {
+      "query": "What are the convergence properties of recursive algorithms driven by noisy stochastic processes?",
+      "style": "paraphrase",
+      "gold": "0705.1794",
+      "rank": 8
+    },
+    {
+      "query": "charge separation heavy ion collisions",
+      "style": "keyword",
+      "gold": "0706.1026",
+      "rank": 2
+    },
+    {
+      "query": "How does rotation in nuclear reactions generate separated electric charges?",
+      "style": "paraphrase",
+      "gold": "0706.1026",
+      "rank": 1
+    },
+    {
+      "query": "modal interpretations quantum mechanics history",
+      "style": "keyword",
+      "gold": "0705.1660",
+      "rank": 1
+    },
+    {
+      "query": "What are the historical roots connecting early founders to modern state assignment theories?",
+      "style": "paraphrase",
+      "gold": "0705.1660",
+      "rank": null
+    },
+    {
+      "query": "CP violation precision tests",
+      "style": "keyword",
+      "gold": "0704.0076",
+      "rank": 1
+    },
+    {
+      "query": "Where might we find evidence of physics beyond standard particle mixing frameworks?",
+      "style": "paraphrase",
+      "gold": "0704.0076",
+      "rank": null
+    },
+    {
+      "query": "entangling capacity non-unitary maps",
+      "style": "keyword",
+      "gold": "0704.1042",
+      "rank": 1
+    },
+    {
+      "query": "How do general quantum channels affect bipartite correlation generation and destruction?",
+      "style": "paraphrase",
+      "gold": "0704.1042",
+      "rank": null
+    },
+    {
+      "query": "bimetric gravity energy momentum tensor",
+      "style": "keyword",
+      "gold": "0704.0228",
+      "rank": 1
+    },
+    {
+      "query": "Can a flat spacetime framework solve black hole singularities and cosmological flatness?",
+      "style": "paraphrase",
+      "gold": "0704.0228",
+      "rank": 3
+    },
+    {
+      "query": "Froggatt Nielsen CP violation",
+      "style": "keyword",
+      "gold": "0704.0697",
+      "rank": 1
+    },
+    {
+      "query": "How can charge conjugation parity violation be added to fermion mass generation frameworks?",
+      "style": "paraphrase",
+      "gold": "0704.0697",
+      "rank": 8
+    },
+    {
+      "query": "preferential attachment network search",
+      "style": "keyword",
+      "gold": "0705.0580",
+      "rank": null
+    },
+    {
+      "query": "How do routing methods perform on spatial graphs exhibiting critical phase transitions?",
+      "style": "paraphrase",
+      "gold": "0705.0580",
+      "rank": 2
+    },
+    {
+      "query": "dark matter baryon scattering",
+      "style": "keyword",
+      "gold": "0704.0794",
+      "rank": 1
+    },
+    {
+      "query": "What constraints does space-based thermal sensor data place on hidden mass collisions with ordinary matter?",
+      "style": "paraphrase",
+      "gold": "0704.0794",
+      "rank": 20
+    },
+    {
+      "query": "directed polymer large deviations",
+      "style": "keyword",
+      "gold": "0704.3758",
+      "rank": 1
+    },
+    {
+      "query": "How can we calculate the decay rates for rare fluctuation tails in random media partition functions?",
+      "style": "paraphrase",
+      "gold": "0704.3758",
+      "rank": 1
+    },
+    {
+      "query": "quasicrystal local growth algorithm",
+      "style": "keyword",
+      "gold": "0704.0848",
+      "rank": 1
+    },
+    {
+      "query": "Can non-periodic atomic structures be built using purely neighborhood-based assembly rules?",
+      "style": "paraphrase",
+      "gold": "0704.0848",
+      "rank": 11
+    },
+    {
+      "query": "relativistic magnetohydrodynamics numerical code",
+      "style": "keyword",
+      "gold": "0704.3206",
+      "rank": 1
+    },
+    {
+      "query": "How can we numerically simulate plasma dynamics in curved spacetimes with high accuracy?",
+      "style": "paraphrase",
+      "gold": "0704.3206",
+      "rank": 4
+    },
+    {
+      "query": "droplet bouncing vibration fluid",
+      "style": "keyword",
+      "gold": "0705.4400",
+      "rank": 1
+    },
+    {
+      "query": "What keeps a liquid globule floating on a vibrating pool instead of merging immediately?",
+      "style": "paraphrase",
+      "gold": "0705.4400",
+      "rank": 2
+    },
+    {
+      "query": "random polynomials zero probability",
+      "style": "keyword",
+      "gold": "0704.2733",
+      "rank": 3
+    },
+    {
+      "query": "What is the chance that high degree random functions have no roots inside a circular region?",
+      "style": "paraphrase",
+      "gold": "0704.2733",
+      "rank": 2
+    },
+    {
+      "query": "module composed graphs algorithm",
+      "style": "keyword",
+      "gold": "0705.1521",
+      "rank": 1
+    },
+    {
+      "query": "How do we efficiently recognize networks built through sequential vertex additions with homogeneous neighborhoods?",
+      "style": "paraphrase",
+      "gold": "0705.1521",
+      "rank": null
+    },
+    {
+      "query": "nuclear modification factor LHC jet quenching",
+      "style": "keyword",
+      "gold": "0705.4468",
+      "rank": 1
+    },
+    {
+      "query": "How do we estimate high energy particle suppression in heavy ion collisions using radiative energy loss?",
+      "style": "paraphrase",
+      "gold": "0705.4468",
+      "rank": 7
+    }
+  ]
+}

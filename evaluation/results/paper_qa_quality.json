@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-05 00:49:26",
+  "judge_model": "gemini-3.8-flash",
+  "status_counts": {
+    "error": 9,
+    "answered": 5,
+    "abstained": 2
+  },
+  "n_scored": 0,
+  "with_reference": false,
+  "summary": {}
+}

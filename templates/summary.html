@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Summary — {{ paper.title }} — ResearchAI{% endblock %}
+{% block shell_class %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="/paper/{{ paper.id }}">{{ icon("arrow-left") }}Back to paper</a>
+<div class="page-head rise"><div class="eyebrow">AI summary</div><h2 style="font-size:30px">{{ paper.title }}</h2>
+  <p class="muted mono" style="font-size:12px;margin-top:10px">Generated from the abstract only · arXiv:{{ paper.id }}</p></div>
+<div class="card answer rise" style="--i:1">
+  <button type="button" class="btn btn-ghost btn-sm copy" data-copy="#summary-text">Copy</button>
+  <div id="summary-text" class="md" data-md>{{ summary }}</div>
+</div>
+{% endblock %}
